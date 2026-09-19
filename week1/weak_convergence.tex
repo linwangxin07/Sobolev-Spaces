@@ -1,0 +1,357 @@
+% !TEX program = xelatex
+% !TEX encoding = UTF-8
+% ============================================================
+%  泛函分析：弱收敛与弱*收敛  (Beamer 讲稿)
+%  编译方式：XeLaTeX，连续编译两次以生成目录与页码
+% ============================================================
+\documentclass[11pt,aspectratio=169]{beamer}
+
+%---------- 中文与数学支持 ----------
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb,amsthm,bm}
+
+%---------- Beamer 主题 ----------
+\usetheme{Madrid}
+\useinnertheme{circles}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+% 每页页脚：左下角署名与学院，右下角页码
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=0.65\paperwidth,ht=2.6ex,dp=1ex,leftskip=1.2em]{author in head/foot}%
+    \scriptsize 林王昕 \;|\; 复旦大学数学科学学院
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=0.35\paperwidth,ht=2.6ex,dp=1ex,rightskip=1.2em]{title in head/foot}%
+    \hfill\insertframenumber\,/\,\inserttotalframenumber\kern0.5em
+  \end{beamercolorbox}}%
+}
+
+\definecolor{publue}{RGB}{20,60,120}
+\setbeamercolor{structure}{fg=publue}
+\setbeamercolor{block title}{bg=publue,fg=white}
+\setbeamercolor{block body}{bg=publue!8}
+
+%---------- 定理环境 ----------
+% 释放 beamer 自带 theorem/definition/example/corollary 环境，
+% 改用 amsthm 重新定义为中文名称（beamer 会自动用彩色块样式渲染）。
+\makeatletter
+\let\theorem\@undefined
+\let\endtheorem\@undefined
+\let\c@theorem\@undefined
+\let\thetheorem\@undefined
+\let\definition\@undefined
+\let\enddefinition\@undefined
+\let\example\@undefined
+\let\endexample\@undefined
+\let\corollary\@undefined
+\let\endcorollary\@undefined
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{remark}[theorem]{注}
+
+\providecommand{\proofname}{证明}
+\renewcommand{\proofname}{证明}
+
+%---------- 自定义命令 ----------
+\newcommand{\weakto}{\rightharpoonup}
+\newcommand{\weakstarto}{\overset{*}{\rightharpoonup}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\title[弱收敛与弱$^{*}$收敛]{弱收敛与弱$^{*}$收敛}
+\author{林王昕}
+\institute{复旦大学数学科学学院}
+\date{2026 年 9 月}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{本节提纲}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{回顾与动机}
+% ============================================================
+
+\begin{frame}{回顾：强（范数）收敛}
+  \begin{definition}
+    设 $(X,\norm{\cdot})$ 是赋范线性空间, $\{x_n\}\subset X$, $x\in X$. 若
+    \[
+      \norm{x_n - x} \to 0 \qquad (n\to\infty),
+    \]
+    则称 $\{x_n\}$ \alert{强收敛}（按范数收敛）于 $x$, 记作 $x_n \to x$.
+  \end{definition}
+%  \vspace{-0.8em}
+  \begin{block}{强收敛的问题}
+    \begin{itemize}
+      \item 条件太强: 许多有界序列没有强收敛子列.
+      \item 无限维空间中, 单位球 $\{x:\norm{x}\le 1\}$ 不是范数紧的.
+      \item 我们希望找到更"弱"的收敛, 使单位球在新拓扑下紧.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{弱收敛}
+% ============================================================
+
+\begin{frame}{弱收敛的定义}
+  \begin{definition}
+    设 $X$ 是赋范线性空间, $\{x_n\}\subset X$, $x\in X$. 若对\alert{任意} $f\in X^{*}$
+    (即 $X$ 上每个有界线性泛函), 都有
+    \[
+      f(x_n) \to f(x) \qquad (n\to\infty),
+    \]
+    则称 $\{x_n\}$ \alert{弱收敛}于 $x$, 记作 $x_n \weakto x$.
+  \end{definition}
+%  \vspace{-0.5em}
+  \begin{remark}
+    弱收敛即关于拓扑 $\sigma(X,X^{*})$ 的收敛.
+  \end{remark}
+\end{frame}
+
+\begin{frame}{例 1: $\ell^{2}$ 中的标准单位基}
+  设 $X=\ell^{2}$, $e_n=(0,\dots,0,\underbrace{1}_{n},0,\dots)$.
+  \begin{itemize}
+    \item 对任意 $y=(y_1,y_2,\dots)\in\ell^{2}$, 定义线性泛函 $f_y$:
+      \[
+        f_y(x)=\langle x,y\rangle=\sum_{k=1}^{\infty}x_k y_k.
+      \]
+    \item 于是 $f_y(e_n)=\langle e_n,y\rangle=y_n\to 0$ (因 $y\in\ell^{2}$).
+    \item 由Riesz表示定理, 任一 $\ell^2$ 上的有界线性泛函都形如 $f_y$, 故 $e_n \weakto 0$。
+    \item 但 $\norm{e_n-0}_{2}=1\not\to 0$, 故 $\{e_n\}$ \alert{不}强收敛于 $0$.
+  \end{itemize}
+%  \vspace{-0.3em}
+  \begin{block}{结论}
+    弱收敛 $\not\Rightarrow$ 强收敛; 但强收敛 $\Rightarrow$ 弱收敛.
+  \end{block}
+\end{frame}
+
+\begin{frame}{强收敛与弱收敛的关系}
+  \begin{proposition}
+    在赋范线性空间 $X$ 中,
+    \[
+      x_n \to x \quad\Longrightarrow\quad x_n \weakto x.
+    \]
+  \end{proposition}
+  \begin{proof}
+    对任意 $f\in X^{*}$，$f$ 连续, 故
+    \[
+      |f(x_n)-f(x)|=|f(x_n-x)|\le \norm{f}\,\norm{x_n-x}\to 0.
+    \]
+  \end{proof}
+  \begin{remark}
+    例 $1$ 说明, 上述命题的逆命题不成立.
+  \end{remark}
+\end{frame}
+
+\begin{frame}{弱收敛的判别准则}
+  \begin{theorem}[弱收敛的刻画]
+    设 $X$ 是赋范线性空间，$\{x_n\}\subset X$，$x\in X$。则 $x_n\weakto x$ 当且仅当
+    \begin{enumerate}
+      \item $\sup_n \norm{x_n}<\infty$ (序列有界);
+      \item 存在 $X^{*}$ 的稠密子集 $\mathcal{D}\subset X^{*}$, 使对一切 $f\in\mathcal{D}$,
+        \[
+          f(x_n)\to f(x).
+        \]
+    \end{enumerate}
+  \end{theorem}
+
+\end{frame}
+
+\begin{frame}{例 2: $L^{p}[0,1]$ 中的高频振荡}
+  设 $1<p<\infty$, $f_n(x)=\sin(nx)$，$x\in[0,1]$.
+  \begin{itemize}
+    \item 对任意 $g\in L^{q}[0,1]$（$\tfrac1p+\tfrac1q=1$），由\alert{Riemann-Lebesgue 引理}：
+      \[
+        \int_0^1 g(x)\sin(nx)\,dx \to 0.
+      \]
+    \item 故 $f_n \weakto 0$ 在 $L^{p}[0,1]$ 中.
+    \item 但 $\norm{f_n}_p=\left(\int_0^1|\sin(nx)|^p dx\right)^{1/p}$ 不趋于 $0$.
+  \end{itemize}
+%  \begin{block}{直觉}
+%   高频振荡在平均意义下"抵消"了, 但能量没有消失.
+%\end{block}
+\end{frame}
+
+% ============================================================
+\section{弱$^{*}$收敛}
+% ============================================================
+
+\begin{frame}{弱$^{*}$收敛的定义}
+  \begin{definition}
+    设 $X$ 是赋范线性空间, $\{f_n\}\subset X^{*}$，$f\in X^{*}$.
+    若对\alert{任意} $x\in X$, 都有
+    \[
+      f_n(x)\to f(x)\qquad (n\to\infty),
+    \]
+    则称 $\{f_n\}$ \alert{弱$^{*}$收敛}于 $f$, 记作 $f_n \weakstarto f$.
+  \end{definition}
+
+  \begin{remark}
+    弱$^{*}$收敛是关于拓扑 $\sigma(X^{*},X)$ 的收敛.
+    注意: 这里只要求对 $x\in X$（而非 $x^{**}\in X^{**}$）逐点收敛.
+  \end{remark}
+\end{frame}
+
+\begin{frame}{弱收敛 vs 弱$^{*}$收敛}
+  在 $X^{*}$ 中可以定义两种收敛:
+  \begin{columns}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{弱收敛 $\sigma(X^{*},X^{**})$}
+        对任意 $x^{**}\in X^{**}$,
+        \[
+          x^{**}(f_n)\to x^{**}(f).
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{弱$^{*}$收敛 $\sigma(X^{*},X)$}
+        对任意 $x\in X$（典则嵌入到 $X^{**}$）,
+        \[
+          f_n(x)\to f(x).
+        \]
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \begin{center}
+    \alert{弱收敛} $\Rightarrow$ \alert{弱$^{*}$收敛}（前者条件更强）.
+  \end{center}
+\end{frame}
+
+\begin{frame}{何时二者等价? ——自反性}
+  \begin{proposition}
+    若 $X$ 是\alert{自反} Banach 空间（典则嵌入 $X\hookrightarrow X^{**}$ 为满射）, 则在 $X^{*}$ 中
+    \[
+      f_n \weakto f \quad\Longleftrightarrow\quad f_n \weakstarto f.
+    \]
+  \end{proposition}
+
+  \begin{example}
+    $\ell^{p}$、$L^{p}$（$1<p<\infty$）、Hilbert 空间都自反;
+    $\ell^{1},\ell^{\infty},L^{1},L^{\infty}$ 不自反.
+  \end{example}
+\end{frame}
+
+\begin{frame}{例 3: $\ell^{1}=c_0^{*}$ 中的弱$^{*}$收敛}
+  考虑 $e_n\in\ell^{1}$.
+  \begin{itemize}
+    \item 对任意 $y=(y_1,y_2,\dots)\in c_0$（$y_n\to 0$）,
+      \[
+        e_n(y)=y_n\to 0.
+      \]
+    \item 故 $e_n \weakstarto 0$ 在 $\ell^{1}$ 中（关于 $c_0$）.
+    \item 但 $e_n\not\weakto0$, 弱$^{*}$收敛与弱收敛并不等价.
+  \end{itemize}
+  \begin{block}{Schur 性质}
+    在 $\ell^{1}$ 中，弱收敛与范数收敛等价. 故 $e_n$ 在 $\ell^{1}$ 中
+    \alert{不弱收敛}于 $0$ (因为 $\norm{e_n}=1$).
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{弱$^{*}$紧性}
+% ============================================================
+
+\begin{frame}{Banach--Alaoglu 定理}
+  \begin{theorem}[Banach--Alaoglu]
+    设 $X$ 是赋范线性空间, 则对偶空间 $X^{*}$ 中的闭单位球
+    \[
+      B_{X^{*}}=\{f\in X^{*}:\norm{f}\le 1\}
+    \]
+    在\alert{弱$^{*}$拓扑} $\sigma(X^{*},X)$ 下是紧集.
+  \end{theorem}
+
+  \begin{block}{意义}
+    \begin{itemize}
+      \item 无限维单位球在范数拓扑下不紧, 但在弱$^{*}$拓扑下紧.
+      \item 推论: 有界序列 $\{f_n\}\subset X^{*}$ 必有弱$^{*}$收敛子列.
+      \item 这是 PDE、变分法、遍历理论中"取弱极限"的依据.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{三种收敛对比}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{c|l}
+    \hline
+    \textbf{收敛类型} & \textbf{定义: 对谁收敛?} \\
+    \hline
+    强收敛 $\norm{x_n-x}\to 0$ & 范数拓扑 \\
+    弱收敛 $x_n\weakto x$ & 对一切 $f\in X^{*}$，$f(x_n)\to f(x)$ \\
+    弱$^{*}$收敛 $f_n\weakstarto f$ & 对一切 $x\in X$，$f_n(x)\to f(x)$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  \vspace{1.2em}
+  \begin{block}{强弱关系}
+    强收敛 $\;\Rightarrow\;$ 弱收敛 $\;\Rightarrow\;$ 弱$^{*}$收敛（在 $X^{*}$ 中）.\\
+    当 $X$ 自反时，弱收敛 $\iff$ 弱$^{*}$收敛.
+  \end{block}
+\end{frame}
+
+\begin{frame}{常见误区}
+  \begin{enumerate}
+    \item \alert{误区: }弱收敛极限不唯一.\\
+      \textbf{正解: }$X^{*}$ 分离 $X$ 中的点，故弱极限唯一.
+    \item \alert{误区: }$x_n\weakto x$ 蕴含 $\norm{x_n}\to\norm{x}$.\\
+      \textbf{正解: }一般只有 $\norm{x}\le\liminf\norm{x_n}$（范数弱下半连续）;
+      若同时有 $\norm{x_n}\to\norm{x}$, 在 Hilbert 空间中可推出强收敛.
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+\section{小结}
+% ============================================================
+
+\begin{frame}{本节小结}
+  \begin{block}{三个核心概念}
+    \begin{description}
+      \item[强收敛] $\norm{x_n-x}\to 0$
+      \item[弱收敛] $x_n\weakto x$: 对所有 $f\in X^{*}$，$f(x_n)\to f(x)$
+      \item[弱$^{*}$收敛] $f_n\weakstarto f$: 对所有 $x\in X$，$f_n(x)\to f(x)$
+    \end{description}
+  \end{block}
+  \begin{block}{关键定理}
+    \begin{itemize}
+      \item 共鸣定理: 弱收敛序列必有界.
+      \item Banach--Alaoglu: $X^{*}$ 的闭单位球弱$^{*}$紧.
+      \item 自反性: 自反空间中弱收敛与弱$^{*}$收敛等价.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{课后练习}
+  \begin{enumerate}
+    \item 证明: 在有限维赋范空间中, 强、弱、弱$^{*}$三种收敛等价.
+    \item 设 $X=C[0,1]$, $f_n(x)=x(1/n)$ (点赋值泛函). 证明 $f_n\weakstarto f$,
+      其中 $f(x)=x(0)$.
+    \item 设 $H$ 是 Hilbert 空间, $x_n\weakto x$ 且 $\norm{x_n}\to\norm{x}$.
+      证明 $x_n\to x$（强收敛）.
+  \end{enumerate}
+  \vspace{1em}
+%  \begin{center}
+%    \alert{下节预告: }弱拓扑与弱$^{*}$拓扑的性质, 自反空间的判据.
+%  \end{center}
+\end{frame}
+
+\begin{frame}{课后练习第 $3$ 题的证明}
+	\begin{proof}
+		$\norm{x_n-x}^2=\norm{x_n}^2+\norm{x}^2-2<x,x_n>\to\norm{x}^2+\norm{x}^2-2\langle x,x\rangle=0$.
+	\end{proof}
+\end{frame}
+
+\end{document}
