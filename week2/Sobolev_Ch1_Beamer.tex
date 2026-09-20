@@ -1,0 +1,915 @@
+% !TEX program = xelatex
+% 编译命令: xelatex Sobolev_Ch1_Beamer.tex
+% 需要: TeX Live 或 MiKTeX (含 beamer, ctex, amsmath, amssymb, tikz)
+% 在线编译: 上传至 overleaf.com 选择 XeLaTeX 编译器
+
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ============================================================
+% 主题与外观设置
+% ============================================================
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% 自定义颜色 — 深蓝学术主题
+\definecolor{deepnavy}{HTML}{1A365D}
+\definecolor{royalblue}{HTML}{2B6CB0}
+\definecolor{iceblue}{HTML}{CADCFC}
+\definecolor{lightbg}{HTML}{F0F5FA}
+\definecolor{accentgold}{HTML}{D69E2E}
+\definecolor{darktext}{HTML}{1A202C}
+
+% 应用颜色
+\setbeamercolor{structure}{fg=deepnavy}
+\setbeamercolor{palette primary}{bg=deepnavy,fg=white}
+\setbeamercolor{palette secondary}{bg=royalblue,fg=white}
+\setbeamercolor{palette tertiary}{bg=deepnavy,fg=white}
+\setbeamercolor{frametitle}{bg=deepnavy,fg=white}
+\setbeamercolor{title}{fg=deepnavy}
+\setbeamercolor{subtitle}{fg=royalblue}
+\setbeamercolor{author}{fg=darktext}
+\setbeamercolor{block title}{bg=deepnavy,fg=white}
+\setbeamercolor{block body}{bg=lightbg,fg=darktext}
+\setbeamercolor{block title alerted}{bg=accentgold,fg=deepnavy}
+\setbeamercolor{block body alerted}{bg=lightbg,fg=darktext}
+\setbeamercolor{itemize item}{fg=royalblue}
+\setbeamercolor{itemize subitem}{fg=royalblue}
+\setbeamercolor{section in toc}{fg=deepnavy}
+\setbeamercolor{subsection in toc}{fg=royalblue}
+
+% 去掉导航符号
+\setbeamertemplate{navigation symbols}{}
+
+% 自定义页脚
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,leftskip=2ex]{palette primary}%
+      \tiny Sobolev Spaces --- Ch.1: Preliminaries
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1ex,center]{palette secondary}%
+      \tiny Adams \& Fournier (2003)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1ex,rightskip=2ex]{palette tertiary}%
+      \hfill\tiny \insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }
+}
+
+% ============================================================
+% 宏包
+% ============================================================
+\usepackage{ctex}           % 中文支持 (XeLaTeX)
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins}
+
+% 定理环境样式 (使用不同名称避免与 beamer 内置 theorem 冲突)
+\newtcbtheorem[number within=section]{thmbox}{Theorem}{
+  colback=lightbg,colframe=royalblue,
+  fonttitle=\bfseries,coltitle=white,
+  attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={colback=royalblue},
+}{thm}
+
+\newtcbtheorem[number within=section]{defbox}{Definition}{
+  colback=lightbg,colframe=deepnavy,
+  fonttitle=\bfseries,coltitle=white,
+  attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={colback=deepnavy},
+}{def}
+
+\newtcbtheorem[number within=section]{exbox}{Example}{
+  colback=lightbg,colframe=accentgold,
+  fonttitle=\bfseries,coltitle=deepnavy,
+  attach boxed title to top left={yshift=-2mm,xshift=3mm},
+  boxed title style={colback=accentgold},
+}{ex}
+
+% 常用命令
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dprime}{\mathcal{D}'}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Lloc}{L^1_{\mathrm{loc}}}
+\newcommand{\Wmp}{W^{m,p}}
+\newcommand{\Wmpz}{W^{m,p}_0}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\dive}{div}
+
+% ============================================================
+% 标题信息
+% ============================================================
+\title{Sobolev Spaces}
+\subtitle{Chapter 1: Preliminaries \quad 第一章：预备知识}
+\author{Adams R.\,A.\ \& Fournier J.\,J.\,F.}
+\institute{Sobolev Spaces (2nd Edition, 2003)}
+\date{}
+
+\begin{document}
+
+% ============================================================
+% 封面
+% ============================================================
+\begin{frame}[plain]
+  \titlepage
+  \begin{center}
+    \vspace{-1cm}
+    \begin{tikzpicture}
+      \draw[accentgold, line width=2pt] (0,0) -- (4,0);
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ============================================================
+% 目录
+% ============================================================
+\begin{frame}{目录 / Contents}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{引言与记号}
+% ============================================================
+
+\begin{frame}{引言与基本记号 \small Introduction \& Notation}
+  \begin{block}{Sobolev 空间 \small Sobolev Spaces}
+    向量空间，其元素是定义在 $\R^n$ 中区域上的函数，其偏导数满足特定的可积性条件。
+  \end{block}
+  \begin{block}{本章范围 \small Scope}
+    概述拓扑向量空间、连续性、Lebesgue 测度与积分、Schwartz 分布等理论，为全书提供必要背景。
+  \end{block}
+  
+  \vspace{0.3cm}
+  \textbf{基本记号 / Basic Notation:}
+  \begin{itemize}
+    \item 区域 $\Omega$：$\R^n$ 中的非空开集；函数允许取复值
+    \item 多重指标 $\alpha = (\alpha_1,\ldots,\alpha_n)$，非负整数组，$|\alpha| = \sum \alpha_j$
+    \item 微分算子：$D^\alpha = D_1^{\alpha_1}\cdots D_n^{\alpha_n}$，其中 $D_j = \partial/\partial x_j$
+    \item 函数支撑：$\supp(u) = \overline{\{x \in G : u(x) \neq 0\}}$
+    \item 紧支撑：$\supp(u) \Subset \Omega$（支撑为 $\Omega$ 中紧集）
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\section{拓扑向量空间}
+% ============================================================
+
+\begin{frame}{拓扑空间与拓扑向量空间}
+  \begin{defbox}{拓扑空间 / Topological Space (1.4)}{top}
+    集合 $X$ 上的拓扑 $\mathcal{O}$ 是 $X$ 的子集族，满足：
+    \begin{enumerate}
+      \item $X, \emptyset \in \mathcal{O}$
+      \item 任意并集属于 $\mathcal{O}$
+      \item 有限交集属于 $\mathcal{O}$
+    \end{enumerate}
+  \end{defbox}
+
+  \begin{defbox}{拓扑向量空间 / TVS (1.5)}{tvs}
+    TVS 是一个 Hausdorff 拓扑空间，同时是向量空间，且向量加法 $(x,y)\to x+y$ 和数乘 $(c,x)\to cx$ 连续。若原点的每个邻域包含凸邻域，则称为\alert{局部凸} TVS。
+  \end{defbox}
+\end{frame}
+
+% ============================================================
+\section{赋范空间与 Banach 空间}
+% ============================================================
+
+\begin{frame}{泛函与范数 \small Functionals \& Norms}
+  \begin{defbox}{范数 / Norm (1.7)}{norm}
+    范数 $\|\cdot\|: X \to \R$ 满足：
+    \begin{enumerate}
+      \item $\|x\| \geq 0$，且 $\|x\|=0 \iff x=0$
+      \item $\|cx\| = |c|\,\|x\|$
+      \item $\|x+y\| \le \|x\| + \|y\|$ \quad（三角不等式）
+    \end{enumerate}
+  \end{defbox}
+
+  \begin{itemize}
+    \item \textbf{泛函 (1.6)}：向量空间上的标量值函数；线性泛函 $f(ax+by)=af(x)+bf(y)$
+    \item \textbf{对偶空间 $X'$}：所有连续线性泛函构成的向量空间
+    \item \textbf{弱星拓扑}：使 $F_x(f)=f(x)$ 连续的最弱拓扑
+    \item 范数诱导度量 $d(x,y)=\|x-y\|$，开球 $N_r(x)=\{y:\|y-x\|<r\}$ 构成拓扑基
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Banach 空间与 Hilbert 空间}
+  \begin{block}{Banach 空间 (1.9)}
+    \begin{itemize}
+      \item Cauchy 列：$\|x_n - x_m\| \to 0$ $(n,m\to\infty)$
+      \item 完备性：每个 Cauchy 列收敛
+      \item \alert{Banach 空间 = 完备的赋范空间}
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{内积空间与 Hilbert 空间 (1.10)}
+    内积 $\inner{\cdot}{\cdot}: X\times X \to \C$ 满足共轭对称性、第一变元线性、正定性。
+    \begin{itemize}
+      \item 范数：$\|x\| = \sqrt{\inner{x}{x}}$
+      \item 平行四边形法则：$\|x+y\|^2 + \|x-y\|^2 = 2(\|x\|^2+\|y\|^2)$
+      \item \alert{Hilbert 空间 = 完备内积空间}
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{对偶空间与自反性}
+% ============================================================
+
+\begin{frame}{赋范对偶与 Hahn-Banach 定理}
+  \begin{defbox}{对偶范数 / Dual Norm (1.11)}{dual}
+    $X'$ 上范数：$\|x'\| = \sup\{|x'(x)| : \|x\|\le 1\}$。$X'$ 也是 Banach 空间。自然嵌入 $J: X \to X''$，$J(x)(x')=x'(x)$ 是等距嵌入。
+  \end{defbox}
+
+  \begin{thmbox}{Riesz 表示定理 (1.12)}{riesz}
+    若 $X$ 是 Hilbert 空间，则 $\forall x'\in X'$，$\exists!\, y\in X$ 使得 $x'(x)=\inner{x}{y}$，且 $\|x'\|=\|y\|$。
+  \end{thmbox}
+
+  \begin{thmbox}{Hahn-Banach 扩张定理 (1.13)}{hb}
+    设 $M$ 是 $X$ 的子空间，$f$ 是 $M$ 上的有界线性泛函，则 $f$ 可扩张为 $X'$ 中的元素且保持范数不变。
+  \end{thmbox}
+\end{frame}
+
+\begin{frame}{自反空间 \small Reflexive Spaces}
+  \begin{defbox}{自反性 / Reflexivity (1.14)}{reflex}
+    若自然嵌入 $J: X \to X''$ 是满射（$J(X)=X''$），则 $X$ 称为\alert{自反空间}。自反空间必定完备。
+  \end{defbox}
+
+  \begin{thmbox}{定理 1.15}{thm115}
+    \begin{itemize}
+      \item $X$ 自反 $\iff$ $X'$ 自反
+      \item $X'$ 可分 $\Longrightarrow$ $X$ 可分
+    \end{itemize}
+    \alert{推论}：若 $X$ 可分且自反，则 $X'$ 也可分且自反。
+  \end{thmbox}
+
+  \begin{block}{典型例子}
+    $L^p(\Omega)$, $1<p<\infty$ 自反；$L^1$ 和 $L^\infty$ \alert{不}自反。Hilbert 空间自反。
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{弱拓扑与紧性}
+% ============================================================
+
+\begin{frame}{弱拓扑与弱收敛 \small Weak Topology}
+  \begin{defbox}{弱拓扑 / Weak Topology (1.16)}{weak}
+    弱拓扑：使所有 $x'\in X'$ 连续的最弱拓扑。\\[4pt]
+    弱收敛：$x_n \rightharpoonup x \iff x'(x_n)\to x'(x),\;\forall x'\in X'$\\[4pt]
+    范数收敛 $\Rightarrow$ 弱收敛，反之不成立（除非有限维）。\\
+    闭凸集在弱拓扑下仍为闭集（Hahn-Banach 推论）。
+  \end{defbox}
+\end{frame}
+
+\begin{frame}{紧性与预紧性 \small Compactness}
+  \begin{block}{紧集 (1.17)}
+    每个序列有收敛子列且极限在集内。紧集 $\Rightarrow$ 闭且有界，反之不然（除非有限维）。
+  \end{block}
+
+  \begin{thmbox}{定理 1.18 \quad 自反 $\iff$ 闭单位球弱序列紧}{thm118}
+    Banach 空间 $X$ 自反 $\iff$ 其闭单位球 $B(0)=\{x\in X:\|x\|\le 1\}$ 弱序列紧。
+  \end{thmbox}
+
+  \begin{thmbox}{定理 1.19 \quad 预紧判据}{thm119}
+    $A$ 在 Banach 空间 $X$ 中预紧 $\iff$ $\forall\varepsilon>0$，$\exists$ 有限 $\varepsilon$-网 $N_\varepsilon$ 使得 $A\subset\bigcup_{y\in N_\varepsilon} B_\varepsilon(y)$。
+  \end{thmbox}
+\end{frame}
+
+% ============================================================
+\section{一致凸性}
+% ============================================================
+
+\begin{frame}{一致凸性 \small Uniform Convexity}
+  \begin{defbox}{一致凸 / Uniformly Convex (1.20)}{uc}
+    $\forall\varepsilon\in(0,2)$，$\exists\delta(\varepsilon)>0$ 使得
+    \[ \|x\|=\|y\|=1,\;\|x-y\|\ge\varepsilon \;\Longrightarrow\; \left\|\tfrac{x+y}{2}\right\| \le 1-\delta(\varepsilon) \]
+    直观：单位球面上距离 $\ge\varepsilon$ 的两点，其中点严格在球内部。
+  \end{defbox}
+
+  \begin{thmbox}{核心定理 (1.21--1.23)}{ucthm}
+    \begin{itemize}
+      \item \alert{1.21}：一致凸 Banach 空间自反
+      \item \alert{1.22}：$X$ 的闭子空间 $M$ 继承可分性、自反性、一致凸性
+      \item \alert{1.23}：有限积 $X=\prod X_j$ 继承上述性质.
+    \end{itemize}
+  \end{thmbox}
+
+  \textbf{应用}：用于建立 $\Wmp(\Omega)$ 的可分性、自反性和一致凸性（$1<p<\infty$）。
+\end{frame}
+
+% ============================================================
+\section{算子与嵌入}
+% ============================================================
+
+\begin{frame}{算子与嵌入 \small Operators \& Imbeddings}
+  \begin{block}{算子 (1.24)}
+    $f:X\to Y$ 连续 $\iff x_n\to x \Rightarrow f(x_n)\to f(x)$
+    \begin{itemize}
+      \item 有界算子：有界集 $\mapsto$ 有界集
+      \item 紧算子：有界集 $\mapsto$ 预紧集
+      \item 完全连续 = 连续 + 紧；线性：紧 $\Rightarrow$ 有界 $\Rightarrow$ 连续
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{嵌入 (1.25)}
+    $X \hookrightarrow Y$：$X$ 是 $Y$ 的子空间且恒等映射 $I:X\to Y$ 连续，即
+    \[ \exists\, M>0:\quad \|x\|_Y \le M\|x\|_X, \quad \forall x\in X \]
+    \alert{紧嵌入}：嵌入算子是紧的。\\
+    \alert{Sobolev 嵌入}：$\Wmp(\Omega)\hookrightarrow L^q(\Omega)$, $C(\bar\Omega)$ 等（第 4--5 章）。
+  \end{block}
+\end{frame}
+
+% ============================================================
+\section{函数空间}
+% ============================================================
+
+\begin{frame}{连续可微函数空间 $C^m(\Omega)$ (1.26)}
+  \begin{defbox}{$C^m(\Omega)$ 的定义}{cmdef}
+    设 $\Omega\subset\R^n$ 为开集，$m\in\N\cup\{\infty\}$。
+    \[ C^m(\Omega) = \{u : D^\alpha u \text{ 在 } \Omega \text{ 上连续},\;\forall\,|\alpha|\le m\} \]
+    $C^\infty(\Omega) = \bigcap_{m=0}^\infty C^m(\Omega)$。$C^m(\Omega)$ 是向量空间。
+  \end{defbox}
+
+  \begin{defbox}{$C^m_B(\Omega)$, $C^m_{\mathrm{loc}}(\Omega)$, $C^m_0(\Omega)$ (1.27)}{cmvar}
+    \begin{itemize}
+      \item $C^m_B(\Omega) = \{u\in C^m(\Omega) : D^\alpha u \text{ 在 } \Omega \text{ 上有界},\;\forall|\alpha|\le m\}$
+      \item $C^m_{\mathrm{loc}}(\Omega) = \{u\in C^m(\Omega) : D^\alpha u \text{ 在每个紧集 } K\Subset\Omega \text{ 上有界}\}$
+      \item $C^m_0(\Omega) = \{u\in C^m(\Omega) : \supp(u)\Subset\Omega\}$（紧支撑函数）
+    \end{itemize}
+  \end{defbox}
+
+  $C^m_B(\Omega)$ 装备范数 $\norm{u}_{C^m} = \max_{|\alpha|\le m}\sup_\Omega|D^\alpha u(x)|$ 后成为 Banach 空间。
+\end{frame}
+
+\begin{frame}{$C^m_B(\Omega)$ 的完备性证明}
+  \footnotesize
+  \begin{thmbox}{定理 1.28 \quad $C^m_B(\Omega)$ 是 Banach 空间}{cmcomplete}
+    装备范数 $\norm{u}_{C^m} = \max_{|\alpha|\le m}\sup_\Omega|D^\alpha u|$ 后，$C^m_B(\Omega)$ 完备。
+  \end{thmbox}
+
+  \textbf{证明}：设 $\{u_j\}$ 是 $C^m_B(\Omega)$ 中的 Cauchy 列。
+  \begin{enumerate}
+    \item \textbf{逐点收敛}：$\forall\alpha$ ($|\alpha|\le m$)，$\{D^\alpha u_j\}$ 关于 $\sup$ 范数是 Cauchy 列，故 $\exists$ 函数 $v_\alpha$ 使得 $D^\alpha u_j \to v_\alpha$ 在 $\Omega$ 上一致收敛。
+    \item \textbf{连续性}：一致极限保持连续性，故每个 $v_\alpha \in C(\Omega)$。
+    \item \textbf{导数一致性}（$|\alpha|<m$）：对 $\varphi\in C^\infty_0(\Omega)$，由分部积分
+      \[ \int_\Omega v_\alpha\,D_j\varphi\,dx = \lim_{i\to\infty}\int_\Omega D^\alpha u_i\,D_j\varphi\,dx = -\lim_{i}\int_\Omega D^{\alpha+e_j}u_i\,\varphi\,dx = -\int_\Omega v_{\alpha+e_j}\,\varphi\,dx \]
+      故 $D_j v_\alpha = v_{\alpha+e_j}$，即 $v_\alpha = D^\alpha v_0$。
+    \item \textbf{范数收敛}：$\norm{u_j - v_0}_{C^m} = \max_{|\alpha|\le m}\sup_\Omega|D^\alpha u_j - v_\alpha| \to 0$。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Hölder 空间 $C^{m,\lambda}(\bar\Omega)$ (1.29)}
+  \small
+  \begin{defbox}{Hölder 连续 / Hölder Continuous}{holderdef}
+    设 $0 < \lambda \le 1$。函数 $u:\bar\Omega\to\C$ 称为 $\lambda$-Hölder 连续，若
+    \[ [u]_{\lambda;\bar\Omega} := \sup_{\substack{x,y\in\bar\Omega\\x\ne y}} \frac{|u(x)-u(y)|}{|x-y|^\lambda} < \infty \]
+    $\lambda=1$ 时为 Lipschitz 连续。
+  \end{defbox}
+
+  \begin{defbox}{$C^{m,\lambda}(\bar\Omega)$ 的定义}{cmholder}
+    \[ C^{m,\lambda}(\bar\Omega) = \{u\in C^m(\bar\Omega) : [D^\alpha u]_{\lambda;\bar\Omega} < \infty,\;\forall|\alpha|=m\} \]
+    范数：$\displaystyle\norm{u}_{C^{m,\lambda}} = \norm{u}_{C^m} + \max_{|\alpha|=m}[D^\alpha u]_{\lambda;\bar\Omega}$
+  \end{defbox}
+
+  \alert{关键}：只有\emph{最高阶}导数需要 Hölder 条件。低阶导数已有界（属于 $C^m_B$）。
+\end{frame}
+
+\begin{frame}{Hölder 空间的完备性证明}
+  \begin{thmbox}{定理 1.30 \quad $C^{m,\lambda}(\bar\Omega)$ 是 Banach 空间}{holderbanach}
+    设 $\Omega$ 满足一致内部锥条件（$C^{0,\lambda}$-锥条件）。装备上述范数后 $C^{m,\lambda}(\bar\Omega)$ 完备。
+  \end{thmbox}
+
+  \textbf{证明概要}：设 $\{u_j\}$ 为 Cauchy 列。
+  \begin{enumerate}
+    \item 由 $C^m_B \subset C^{m,\lambda}$，$\{u_j\}$ 在 $C^m$ 范数下收敛到某 $u\in C^m_B(\bar\Omega)$。
+    \item \textbf{Hölder 半范数收敛}：对 $|\alpha|=m$，需证 $[D^\alpha u_j - D^\alpha u]_{\lambda} \to 0$。\\
+      由 Cauchy 条件：$\forall\varepsilon>0,\;\exists N,\;\forall j,k>N$，
+      \[ \frac{|D^\alpha u_j(x)-D^\alpha u_k(x) - D^\alpha u_j(y)+D^\alpha u_k(y)|}{|x-y|^\lambda} < \varepsilon \]
+    \item 令 $k\to\infty$（利用 $D^\alpha u_k\to D^\alpha u$ 一致收敛），得
+      \[ \frac{|D^\alpha u_j(x)-D^\alpha u(x) - D^\alpha u_j(y)+D^\alpha u(y)|}{|x-y|^\lambda} \le \varepsilon \]
+    \item 即 $[D^\alpha u_j - D^\alpha u]_{\lambda} \le\varepsilon$（$\forall j>N$），故 $u_j\to u$ 在 $C^{m,\lambda}$ 中。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Stone-Weierstrass 定理 (1.31--1.32)}
+  \begin{thmbox}{Stone-Weierstrass 定理}{sw}
+    设 $\Omega$ 为 $\R^n$ 中紧集。若 $\mathcal{A}\subset C(\Omega)$ 满足：
+    \begin{enumerate}
+      \item $\mathcal{A}$ 是子代数（对加法、乘法、数乘封闭）
+      \item $\mathcal{A}$ 包含常数函数
+      \item $\mathcal{A}$ 分离点：$\forall x\ne y\in\Omega,\;\exists f\in\mathcal{A},\;f(x)\ne f(y)$
+    \end{enumerate}
+    则 $\mathcal{A}$ 在 $C(\Omega)$ 中稠密。
+  \end{thmbox}
+
+  \textbf{证明思路}：
+  \begin{enumerate}
+    \item 利用 $|t|$ 的多项式一致逼近（Weierstrass 逼近定理），证明 $\mathcal{A}$ 在绝对值运算下封闭：$f\in\mathcal{A}\Rightarrow|f|\in\bar{\mathcal{A}}$。
+    \item 由此 $\max(f,g)=\frac{f+g+|f-g|}{2}$ 和 $\min(f,g)=\frac{f+g-|f-g|}{2}$ 也在 $\bar{\mathcal{A}}$ 中。
+    \item 对 $\forall g\in C(\Omega)$，$\forall\varepsilon>0$，利用分离性构造 $f_{xy}\in\mathcal{A}$ 使 $f_{xy}(x)=g(x)$, $f_{xy}(y)=g(y)$，取有限覆盖得逼近函数。$\qed$
+  \end{enumerate}
+
+  \alert{推论}：多项式在 $C(\bar\Omega)$ 中稠密（多项式构成分离点的子代数）。
+\end{frame}
+
+\begin{frame}{Ascoli-Arzelà 定理 (1.33--1.34)}
+  \begin{thmbox}{Ascoli-Arzelà 定理}{aa}
+    设 $\Omega$ 为 $\R^n$ 中有界开集。$\mathcal{A}\subset C(\bar\Omega)$ 相对紧 $\iff$
+    \begin{enumerate}
+      \item \textbf{一致有界}：$\exists M>0,\;\forall f\in\mathcal{A},\;\sup_\Omega|f|\le M$
+      \item \textbf{等度连续}：$\forall\varepsilon>0,\;\exists\delta>0,\;\forall f\in\mathcal{A},\;|x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon$
+    \end{enumerate}
+  \end{thmbox}
+
+  \textbf{证明}（$\Leftarrow$）：
+  \begin{enumerate}
+    \item $\bar\Omega$ 紧 $\Rightarrow$ $\forall\delta>0$，存在有限 $\delta$-网 $\{x_1,\ldots,x_N\}$。
+    \item 对 $\{f_k(x_1)\}$（有界数列），由 Bolzano-Weierstrass 取收敛子列 $\{f_{k_j}^{(1)}\}$。
+    \item 对 $\{f_{k_j}^{(1)}(x_2)\}$ 再取收敛子列 $\{f_{k_j}^{(2)}\}$。依次至 $x_N$，得 $\{f_{k_j}^{(N)}\}$ 在所有 $x_i$ 处收敛。
+    \item \textbf{等度连续 $\Rightarrow$ 一致收敛}：$|f_{k_j}^{(N)}(x)-f_{k_j}^{(N)}(x_i)|<\varepsilon$（$|x-x_i|<\delta$），故 $\{f_{k_j}^{(N)}\}$ 在 $\bar\Omega$ 上一致 Cauchy。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Ascoli-Arzelà 推论与嵌入链 (1.34)}
+  \footnotesize
+  \begin{thmbox}{推论 1.34 \quad 紧嵌入}{aaembedding}
+    若 $\Omega$ 有界且满足 $C^{0,\lambda}$-锥条件，$0<\lambda'<\lambda\le 1$，则
+    \[ C^{m,\lambda}(\bar\Omega) \hookrightarrow\hookrightarrow C^{m,\lambda'}(\bar\Omega) \]
+    为\alert{紧嵌入}（嵌入算子是紧的）。
+  \end{thmbox}
+
+  \textbf{证明思路}：设 $\{u_j\}$ 在 $C^{m,\lambda}$ 中有界。
+  \begin{enumerate}
+    \item $C^{m,\lambda}$ 有界 $\Rightarrow$ $\{D^\alpha u_j\}_{|\alpha|\le m}$ 一致有界。
+    \item \textbf{等度连续}：$|D^\alpha u_j(x)-D^\alpha u_j(y)|\le C|x-y|^\lambda \le C\delta^{\lambda'}\cdot\delta^{\lambda-\lambda'}$，取 $\delta$ 足够小使 $<\varepsilon$。
+    \item 由 Ascoli-Arzelà，$\{u_j\}$ 在 $C^m$ 中有收敛子列。
+    \item Hölder 半范数 $[D^\alpha u_j-D^\alpha u]_{\lambda'} \le [D^\alpha u_j]_\lambda\cdot\operatorname{diam}(\Omega)^{\lambda-\lambda'} + \cdots \to 0$。$\qed$
+  \end{enumerate}
+
+  \begin{alertblock}{完整嵌入链}
+    \[ C^{m,\lambda} \hookrightarrow\hookrightarrow C^{m,\lambda'} \hookrightarrow\hookrightarrow C^m_B \hookrightarrow\hookrightarrow C^{m-1,\mu} \hookrightarrow\hookrightarrow \cdots \hookrightarrow\hookrightarrow C(\bar\Omega) \]
+  \end{alertblock}
+\end{frame}
+
+% ============================================================
+\section{Lebesgue 测度与积分}
+% ============================================================
+
+\begin{frame}{Lebesgue 测度 \small Lebesgue Measure}
+  \begin{defbox}{$\sigma$-代数与测度 (1.37--1.38)}{sigma}
+    $\sigma$-代数 $\mathfrak{E}$：$\R^n$ 的子集族，对补运算和可数并封闭。\\
+    测度 $\mu:\mathfrak{E}\to[0,\infty]$：$\mu(\emptyset)=0$，可数可加。
+  \end{defbox}
+
+  \begin{thmbox}{Lebesgue 测度的存在性 (1.39)}{exist}
+    存在 $\R^n$ 上的 $\sigma$-代数 $\mathfrak{L}$ 和测度 $\mu$，使得：
+    Borel 集可测，$\mu([a_1,b_1]\times\cdots\times[a_n,b_n])=\prod(b_i-a_i)$，平移不变，完备。
+  \end{thmbox}
+
+  \begin{block}{几乎处处 / a.e. (1.40)}
+    若 $\mu(B)=0$ 且某性质在 $A\setminus B$ 上成立，则称在 $A$ 上\alert{几乎处处}成立。可数集测度为零，但反之不真。
+  \end{block}
+\end{frame}
+
+\begin{frame}{可测函数 \small Measurable Functions}
+  \footnotesize
+  \begin{defbox}{可测函数 (1.41)}{meas}
+    $f:A\to\R\cup\{\pm\infty\}$ 可测 $\iff \{x:f(x)>a\}$ 可测，$\forall a\in\R$。
+  \end{defbox}
+
+  \begin{thmbox}{定理 1.42}{thm142}
+    \begin{itemize}
+      \item $f$ 可测 $\Rightarrow$ $|f|$ 可测
+      \item $f,g$ 可测 $\Rightarrow$ $f+g$, $fg$ 可测
+      \item $\{f_n\}$ 可测 $\Rightarrow$ $\sup,\inf,\limsup,\liminf$ 可测
+      \item 连续函数可测；$f$ 连续 + $g$ 可测 $\Rightarrow$ $f\circ g$ 可测
+      \item \alert{Lusin 定理}：可被 $C_0$ 函数逼近
+    \end{itemize}
+  \end{thmbox}
+
+  \begin{block}{简单函数逼近 (1.43--1.44)}
+    特征函数 $\chi_A$；简单函数 $s=\sum a_j\chi_{A_j}$。\\
+    $\exists$ 简单函数列 $\{s_j\}$ 逐点 $\to f$（有界则一致，$f\ge0$ 则单调增）。
+  \end{block}
+\end{frame}
+
+\begin{frame}{Lebesgue 积分 \small The Lebesgue Integral}
+  \begin{block}{积分构造 (1.45)}
+    \begin{enumerate}
+      \item 简单函数 $s=\sum a_j\chi_{A_j}$：$\displaystyle\int_A s\,dx = \sum a_j\,\mu(A_j)$
+      \item 非负可测 $f$：$\displaystyle\int_A f\,dx = \sup\left\{\int_A s\,dx : 0\le s\le f\right\}$
+      \item 一般 $f=f^+-f^-$：$\displaystyle\int_A f\,dx = \int_A f^+\,dx - \int_A f^-\,dx$
+    \end{enumerate}
+    可积 $f\in L^1(A)$：$\int|f|\,dx < \infty$
+  \end{block}
+
+  \begin{block}{基本性质 (1.46--1.47)}
+    单调性、线性性、$|\int f|\le\int|f|$、$\mu(A)=0\Rightarrow\int_A f=0$。\\
+    $f\in L^1$ 或 $f\ge0$ 可测 $\Rightarrow$ $\nu(A)=\int_A f\,dx$ 是测度。\\
+    \alert{等价类视角}：$L^1(A)$ 元素是 a.e. 相等的函数等价类。
+  \end{block}
+\end{frame}
+
+\begin{frame}{三大收敛定理 \small Convergence Theorems}
+  \scriptsize
+  \begin{thmbox}{单调收敛定理 (1.48)}{mct}
+    $0\le f_1\le f_2\le\cdots$ 可测且逐点递增 $\Longrightarrow$
+    \[ \int \lim_{n\to\infty} f_n\,dx = \lim_{n\to\infty}\int f_n\,dx \]
+  \end{thmbox}
+
+  \begin{thmbox}{Fatou 引理 (1.49)}{fatou}
+    $\{f_n\}$ 非负可测 $\Longrightarrow$ $\displaystyle\int \liminf_{n} f_n\,dx \le \liminf_{n}\int f_n\,dx$
+  \end{thmbox}
+
+  \begin{thmbox}{控制收敛定理 (1.50)}{dct}
+    $f_n\to f$ a.e.，$|f_n|\le g$，$g\in L^1$ $\Longrightarrow$
+    \[ \lim_{n}\int f_n\,dx = \int f\,dx, \quad f_n\to f \text{ in } L^1 \]
+  \end{thmbox}
+
+  \textbf{关系}：单调收敛 $\Rightarrow$ Fatou $\Rightarrow$ 控制收敛。控制收敛定理在 Sobolev 空间中频繁使用。
+\end{frame}
+
+\begin{frame}{复值积分、Radon-Nikodym 与 Fubini 定理}
+  \begin{block}{复值函数积分 (1.51)}
+    $f=u+iv$（$u,v$ 实可积）：$\int f = \int u + i\int v$
+  \end{block}
+
+  \begin{thmbox}{Radon-Nikodym 定理 (1.52)}{rn}
+    若 $\lambda\ll\mu$（绝对连续），则 $\exists\, f\in L^1$ 使得 $\lambda(A)=\int_A f\,dx$。$f=\frac{d\lambda}{d\mu}$ 称为 RN 导数。
+  \end{thmbox}
+
+  \begin{thmbox}{Fubini 定理 (1.54)}{fubini}
+    $f$ 在 $\R^{n+m}$ 上可测。若 $\int\int|f(x,y)|\,dx\,dy<\infty$，则
+    \[ \int_{\R^{n+m}} f = \int_{\R^n}\!\left[\int_{\R^m} f(x,y)\,dy\right]dx \]
+    即积分顺序可交换。
+  \end{thmbox}
+\end{frame}
+
+% ============================================================
+\section{分布理论与弱导数}
+% ============================================================
+
+\begin{frame}{测试函数空间 $\D(\Omega)$ (1.56)}
+  \begin{defbox}{$C^\infty_c(\Omega)$ 与测试函数空间 $\D(\Omega)$}{test}
+    \[ \D(\Omega) = C^\infty_c(\Omega) = \{\varphi\in C^\infty(\Omega) : \supp(\varphi)\Subset\Omega\} \]
+    \alert{收敛性} $\varphi_j\to\varphi$ in $\D(\Omega)$：
+    \begin{enumerate}
+      \item $\exists$ 紧集 $K\Subset\Omega$ 使得 $\supp(\varphi_j-\varphi)\subset K$（$\forall j$）
+      \item $D^\alpha\varphi_j \to D^\alpha\varphi$ 在 $K$ 上一致收敛（$\forall\alpha$）
+    \end{enumerate}
+  \end{defbox}
+
+  \begin{block}{$\D(\Omega)$ 的性质}
+    \begin{itemize}
+      \item $\D(\Omega)$ 是向量空间，此拓扑\alert{不可赋范}，但是局部凸 TVS
+      \item $\D(\Omega)$ 是\alert{完备}的：每个 Cauchy 序列收敛
+      \item 典型例子：$\varphi(x) = \begin{cases} \exp\!\left(\frac{1}{|x|^2-1}\right) & |x|<1 \\ 0 & |x|\ge 1 \end{cases}$
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{$\D(\Omega)$ 完备性的证明}
+  \footnotesize
+  \begin{thmbox}{$\D(\Omega)$ 的完备性}{dcomplete}
+    若 $\{\varphi_j\}\subset\D(\Omega)$ 是 Cauchy 序列（在上述拓扑下），则 $\exists\,\varphi\in\D(\Omega)$ 使得 $\varphi_j\to\varphi$。
+  \end{thmbox}
+
+  \textbf{证明}：
+  \begin{enumerate}
+    \item \textbf{支撑一致有界}：Cauchy 条件蕴含 $\exists K\Subset\Omega$ 使得 $\supp(\varphi_j)\subset K$（$\forall j\ge N_0$）。
+    \item \textbf{逐阶一致收敛}：$\forall\alpha$，$\{D^\alpha\varphi_j\}$ 在 $K$ 上一致 Cauchy（因 Cauchy 列条件），故 $\exists\,v_\alpha\in C(K)$ 使得 $D^\alpha\varphi_j\to v_\alpha$ 一致。
+    \item \textbf{$v_\alpha$ 是导数}：对 $|\alpha|=0$，令 $\varphi = v_0$。对 $|\alpha|>0$，由一致收敛与分部积分传递：$v_\alpha = D^\alpha\varphi$。
+      \[ \int v_\alpha\,\psi\,dx = \lim_j\int D^\alpha\varphi_j\,\psi\,dx = (-1)^{|\alpha|}\lim_j\int\varphi_j\,D^\alpha\psi\,dx = (-1)^{|\alpha|}\int\varphi\,D^\alpha\psi\,dx \]
+    \item \textbf{紧支撑}：$\supp(\varphi)\subset K$。故 $\varphi\in\D(\Omega)$ 且 $\varphi_j\to\varphi$ in $\D(\Omega)$。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Schwartz 分布 $\dprime(\Omega)$ (1.57)}
+  \begin{defbox}{Schwartz 分布 / Distributions}{dist}
+    $\dprime(\Omega) = \D(\Omega)'$（$\D(\Omega)$ 的连续对偶空间）。\\[4pt]
+    $T\in\dprime(\Omega)$ 是线性泛函 $T:\D(\Omega)\to\C$，满足\alert{连续性}：
+    \[ \varphi_j\to\varphi \text{ in } \D(\Omega) \;\Longrightarrow\; T(\varphi_j)\to T(\varphi) \]
+  \end{defbox}
+
+  \begin{block}{运算与拓扑}
+    \begin{itemize}
+      \item 线性运算：$(S+T)(\varphi)=S(\varphi)+T(\varphi)$，$(cT)(\varphi)=c\,T(\varphi)$
+      \item \alert{弱星收敛}：$T_j\to T$ in $\dprime(\Omega)$ $\iff$ $T_j(\varphi)\to T(\varphi),\;\forall\varphi\in\D(\Omega)$
+      \item $\dprime(\Omega)$ 装备弱星拓扑后是局部凸 TVS
+      \item $\dprime(\Omega)$ 是\alert{序列完备}的：Cauchy 序列必收敛
+    \end{itemize}
+  \end{block}
+
+  \alert{分布推广了函数的概念}：下面的正则分布嵌入给出了 $L^1_{\mathrm{loc}}\hookrightarrow\dprime(\Omega)$。
+\end{frame}
+
+\begin{frame}{局部可积函数与正则分布 (1.58)}
+  \scriptsize
+  \begin{defbox}{局部可积 / Locally Integrable}{li}
+    $u\in L^1_{\mathrm{loc}}(\Omega) \iff u\in L^1(U),\;\forall$ 开集 $U\Subset\Omega$。\\[4pt]
+    即 $u$ 在 $\Omega$ 的每个紧子集上 Lebesgue 可积。
+  \end{defbox}
+
+  \begin{thmbox}{定理 1.58 \quad 正则分布表示}{regular}
+    每个 $u\in L^1_{\mathrm{loc}}(\Omega)$ 确定一个分布 $T_u\in\dprime(\Omega)$：
+    \[ T_u(\varphi) = \int_\Omega u(x)\,\varphi(x)\,dx, \quad \varphi\in\D(\Omega) \]
+    且 $T_u = 0$（零分布）$\iff$ $u=0$ a.e.。
+  \end{thmbox}
+
+  \textbf{连续性证明}：设 $\varphi_j\to\varphi$ in $\D(\Omega)$。
+  \begin{enumerate}
+    \item $\exists K\Subset\Omega$ 使得 $\supp(\varphi_j-\varphi)\subset K$。
+    \item $|T_u(\varphi_j)-T_u(\varphi)| \le \int_K |u|\,|\varphi_j-\varphi|\,dx \le \norm{u}_{L^1(K)}\,\sup_K|\varphi_j-\varphi| \to 0$。\\
+      （$\norm{u}_{L^1(K)}<\infty$ 因 $u\in L^1_{\mathrm{loc}}$，$\sup_K|\varphi_j-\varphi|\to 0$ 由 $\D$-收敛性。）
+    \item $T_u=0\Rightarrow\int u\varphi=0,\;\forall\varphi\in\D$，由 $\D$ 在 $L^1$ 中的稠密性得 $u=0$ a.e.。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Dirac 分布与非正则分布 (1.59)}
+  \scriptsize
+  \begin{exbox}{Dirac 分布 $\delta_{x_0}$}{dirac}
+    对 $x_0\in\Omega$，定义
+    \[ \delta_{x_0}(\varphi) = \varphi(x_0), \quad \varphi\in\D(\Omega) \]
+    \begin{itemize}
+      \item \alert{线性}：$\delta_{x_0}(a\varphi+b\psi)=a\varphi(x_0)+b\psi(x_0)$ ✓
+      \item \alert{连续性}：$\varphi_j\to\varphi$ in $\D(\Omega)$ $\Rightarrow$ $\varphi_j(x_0)\to\varphi(x_0)$（因一致收敛蕴含逐点收敛）✓
+    \end{itemize}
+  \end{exbox}
+
+  \begin{thmbox}{定理 1.59 \quad $\delta_{x_0}$ 不是正则分布}{nonreg}
+    不存在 $u\in L^1_{\mathrm{loc}}(\Omega)$ 使得 $T_u = \delta_{x_0}$。
+  \end{thmbox}
+
+  \textbf{证明}（反证法）：假设 $\exists\,u\in L^1_{\mathrm{loc}}$ 使得 $\int u\,\varphi\,dx = \varphi(0),\;\forall\varphi\in\D$。
+
+  取标准磨光函数 $\varphi_\varepsilon(x) = \varepsilon^{-n}\psi(|x|/\varepsilon)$（$\psi\in\D$, $\psi(0)=1$, $\supp\subset B_1$）：
+  \begin{enumerate}
+    \item $\delta_0(\varphi_\varepsilon) = \varphi_\varepsilon(0) = \varepsilon^{-n}\psi(0) \to \infty$（$\varepsilon\to 0$）。
+    \item 但 $\int u\,\varphi_\varepsilon\,dx = \int_{B_\varepsilon} u(x)\,\varepsilon^{-n}\psi(|x|/\varepsilon)\,dx \le \norm{u}_{L^1(B_\varepsilon)}\cdot\varepsilon^{-n}\norm{\psi}_\infty$。
+    \item 由 Lebesgue 微分定理，$\frac{1}{|B_\varepsilon|}\int_{B_\varepsilon}|u|\,dx \to |u(0)|$（a.e.），故 $\int u\,\varphi_\varepsilon\,dx$ 保持有界。
+    \item 矛盾！故 $\delta_0$ 不是正则分布。$\qed$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{分布的导数 (1.60)}
+  \scriptsize
+  \begin{defbox}{分布导数 / Distributional Derivative}{dder}
+    $T\in\dprime(\Omega)$，多重指标 $\alpha$，定义 $D^\alpha T\in\dprime(\Omega)$：
+    \[ (D^\alpha T)(\varphi) = (-1)^{|\alpha|}\, T(D^\alpha\varphi), \quad \varphi\in\D(\Omega) \]
+  \end{defbox}
+
+  \begin{thmbox}{定理 1.60 \quad 分布导数的性质}{dderprop}
+    \begin{enumerate}
+      \item $D^\alpha T$ 是分布（即线性且连续）
+      \item 每个分布有\alert{任意阶}导数
+      \item 若 $u\in C^{|\alpha|}(\Omega)$，则 $D^\alpha T_u = T_{D^\alpha u}$（与经典导数一致）
+    \end{enumerate}
+  \end{thmbox}
+
+  \textbf{证明}：
+  \begin{enumerate}
+    \item \alert{线性}：$(D^\alpha T)(a\varphi+b\psi)=(-1)^{|\alpha|}T(D^\alpha(a\varphi+b\psi))=a(D^\alpha T)(\varphi)+b(D^\alpha T)(\psi)$ ✓
+    \item \alert{连续性}：$\varphi_j\to\varphi$ in $\D(\Omega)$ $\Rightarrow$ $D^\alpha\varphi_j\to D^\alpha\varphi$ in $\D(\Omega)$（定义中的一致收敛条件）$\Rightarrow$ $T(D^\alpha\varphi_j)\to T(D^\alpha\varphi)$ $\Rightarrow$ $(D^\alpha T)(\varphi_j)\to(D^\alpha T)(\varphi)$ ✓
+    \item \alert{与经典导数一致}：$u\in C^{|\alpha|}$ 时，由分部积分（$\varphi$ 紧支撑，边界项为零）：
+      \[ (D^\alpha T_u)(\varphi) = (-1)^{|\alpha|}\int u\,D^\alpha\varphi\,dx = \int (D^\alpha u)\,\varphi\,dx = T_{D^\alpha u}(\varphi) \quad\qed \]
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{分布导数的典型例子 (1.61) — 例 1}
+  \begin{exbox}{例 1：Dirac 分布的导数}{ex61a}
+    $D^\alpha\delta_0$ 作用为：
+    \[ (D^\alpha\delta_0)(\varphi) = (-1)^{|\alpha|}\delta_0(D^\alpha\varphi) = (-1)^{|\alpha|}(D^\alpha\varphi)(0) \]
+    直观：$D^\alpha\delta_0$ 在 $x=0$ 处「取 $(-1)^{|\alpha|}$ 倍的 $\alpha$ 阶导数值」。
+  \end{exbox}
+\end{frame}
+
+\begin{frame}{分布导数的典型例子 (1.61) — 例 2}
+  \begin{exbox}{例 2：Heaviside 函数的分布导数}{ex61b}
+    $H(x) = \begin{cases} 1 & x>0 \\ 0 & x<0 \end{cases}$，$n=1$。\\[4pt]
+    $H\in L^1_{\mathrm{loc}}(\R)$，对应分布 $T_H$。其分布导数：
+    \begin{align*}
+      (T_H')(\varphi) &= -T_H(\varphi') = -\int_0^\infty \varphi'(x)\,dx = \varphi(0) = \delta_0(\varphi)
+    \end{align*}
+    \alert{经典意义下 $H$ 在 $x=0$ 不可导，但分布意义下 $H' = \delta_0$！}
+  \end{exbox}
+\end{frame}
+
+\begin{frame}{分布导数的典型例子 (1.61) — 例 3}
+  \begin{exbox}{例 3：$\log|x|$ 的分布导数}{ex61c}
+    $f(x)=\log|x| \in L^1_{\mathrm{loc}}(\R)$。分布导数：
+    \[ (T_f')(\varphi) = -\int_\R \log|x|\,\varphi'(x)\,dx = \mathrm{p.v.}\!\int_\R \frac{\varphi(x)}{x}\,dx \]
+    即 $T_f' = \mathrm{p.v.}\frac{1}{x}$（Cauchy 主值分布）。
+  \end{exbox}
+
+  \begin{block}{总结：分布导数的特点}
+    \begin{itemize}
+      \item 分布导数\alert{总是存在}（任意阶），无需经典可导性
+      \item 经典导数存在时，分布导数与之\alert{一致}
+      \item 不可导函数（如 $H$, $\log|x|$）在分布意义下有明确导数
+      \item 这为 Sobolev 空间中的微分运算奠定了基础
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{分布的乘法与 Leibniz 法则 (1.63) — 定义}
+  \begin{defbox}{分布与光滑函数的乘法}{mult}
+    $\omega\in C^\infty(\Omega)$, $T\in\dprime(\Omega)$，定义 $\omega T\in\dprime(\Omega)$：
+    \[ (\omega T)(\varphi) = T(\omega\,\varphi), \quad \varphi\in\D(\Omega) \]
+    \alert{注意}：$\omega\,\varphi\in\D(\Omega)$（因 $\omega$ 光滑，$\varphi$ 紧支撑 $\Rightarrow$ $\omega\varphi$ 紧支撑）。
+  \end{defbox}
+
+  \begin{thmbox}{定理 1.63 \quad Leibniz 法则}{leibniz}
+    对 $\omega\in C^\infty(\Omega)$, $T\in\dprime(\Omega)$，$j=1,\ldots,n$：
+    \[ D_j(\omega T) = (D_j\omega)\,T + \omega\,(D_j T) \]
+  \end{thmbox}
+
+  \alert{意义}：分布导数满足与经典导数相同的 Leibniz 乘法法则，这保证了分布微分运算的自洽性。
+\end{frame}
+
+\begin{frame}{Leibniz 法则的证明}
+  \footnotesize
+  \textbf{证明}：$\forall\varphi\in\D(\Omega)$，
+  \begin{align*}
+    [D_j(\omega T)](\varphi) &= -(\omega T)(D_j\varphi) = -T(\omega\,D_j\varphi) \\
+    &= -T\!\left(D_j(\omega\varphi) - (D_j\omega)\varphi\right) \\
+    &= -T(D_j(\omega\varphi)) + T((D_j\omega)\varphi) \\
+    &= (D_j T)(\omega\varphi) + ((D_j\omega)T)(\varphi) \\
+    &= [\omega(D_j T) + (D_j\omega)T](\varphi) \quad\qed
+  \end{align*}
+
+  \begin{itemize}
+    \item 第1步：分布导数定义 $(D_j S)(\varphi) = -S(D_j\varphi)$
+    \item 第2步：乘积求导法则 $D_j(\omega\varphi) = (D_j\omega)\varphi + \omega(D_j\varphi)$
+    \item 第3步：逆用分布导数定义还原
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{弱导数 \small Weak Derivatives (1.62) — 定义}
+  \begin{defbox}{弱导数 / Weak Derivative}{weak2}
+    $u\in L^1_{\mathrm{loc}}(\Omega)$，多重指标 $\alpha$。若 $\exists\, v\in L^1_{\mathrm{loc}}(\Omega)$ 使得
+    \[ \int_\Omega u(x)\, D^\alpha\varphi(x)\,dx = (-1)^{|\alpha|}\int_\Omega v(x)\,\varphi(x)\,dx, \quad \forall\varphi\in\D(\Omega) \]
+    则称 $v$ 为 $u$ 的\alert{$\alpha$ 阶弱导数}，记 $D^\alpha u = v$。
+  \end{defbox}
+
+  \begin{thmbox}{弱导数的唯一性}{uniq}
+    若弱导数存在，则在几乎处处相等的意义下唯一。
+  \end{thmbox}
+\end{frame}
+
+\begin{frame}{弱导数唯一性的证明}
+  \textbf{证明}：设 $v, w\in L^1_{\mathrm{loc}}(\Omega)$ 都是 $u$ 的弱导数，则
+  \[ \int_\Omega (v-w)\,\varphi\,dx = 0, \quad \forall\varphi\in\D(\Omega) \]
+  由 $\D(\Omega)$ 在 $L^1(K)$（$K\Subset\Omega$）中稠密，$v-w=0$ a.e. 于 $K$。\\[4pt]
+  由 $K$ 任意性，$v=w$ a.e. 于 $\Omega$。$\qed$
+
+  \begin{block}{关键点}
+    \begin{itemize}
+      \item 唯一性依赖于 $\D(\Omega)$ 在 $L^1(K)$ 中的\alert{稠密性}
+      \item 弱导数是 a.e. 意义下确定的（属于等价类）
+      \item 这与 $L^p$ 空间的等价类视角一致
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{弱导数与经典导数的关系}
+  \begin{block}{与经典导数的关系}
+    $u\in C^{|\alpha|}(\Omega)$ $\Rightarrow$ $u$ 有 $\alpha$ 阶弱导数且等于经典导数（由分部积分）。\\
+    \alert{反之不然}：$H(x)$ 有弱导数 $\delta_0$，但 $H\notin C^1$。更准确地，$H$ 的弱导数是 $T_{D H}$ 的限制——只有当弱导数属于 $L^1_{\mathrm{loc}}$ 时才有意义。
+  \end{block}
+
+  \begin{alertblock}{弱导数 vs 分布导数}
+    \begin{itemize}
+      \item 分布导数：$\forall T\in\dprime(\Omega)$，$D^\alpha T$ \alert{总存在}（可能是非正则分布）
+      \item 弱导数：要求 $D^\alpha u \in L^1_{\mathrm{loc}}$（即分布导数是\alert{正则分布}）
+      \item 弱导数 = 分布导数限制在 $L^1_{\mathrm{loc}}$ 中
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{弱导数的详细例子 — 例 1}
+  \begin{exbox}{例 1：阶梯函数的弱导数}{weakex1}
+    $u(x) = |x|$ 在 $\R$ 上。\\
+    $u\in L^1_{\mathrm{loc}}(\R)$，$u'(x) = \operatorname{sgn}(x) = \begin{cases}1 & x>0\\-1 & x<0\end{cases}$ a.e.\\[4pt]
+    \alert{验证}：$\int_\R |x|\,\varphi'(x)\,dx = \int_0^\infty x\varphi'\,dx + \int_{-\infty}^0(-x)\varphi'\,dx$\\
+    $= [x\varphi]_0^\infty - \int_0^\infty\varphi\,dx + [-x\varphi]_{-\infty}^0 + \int_{-\infty}^0(-\varphi)\,dx$\\
+    $= -\int_0^\infty\varphi\,dx + \int_{-\infty}^0(-\varphi)\,dx = -\int_\R \operatorname{sgn}(x)\,\varphi\,dx = -\int_\R u'\,\varphi\,dx$ ✓
+  \end{exbox}
+\end{frame}
+
+\begin{frame}{弱导数的详细例子 — 例 2}
+  \begin{exbox}{例 2：二维角点函数}{weakex2}
+    $u(x,y) = |x| + |y|$ 在 $\R^2$ 上。弱导数：
+    \[ \frac{\partial u}{\partial x} = \operatorname{sgn}(x), \quad \frac{\partial u}{\partial y} = \operatorname{sgn}(y) \quad\text{a.e.} \]
+    二阶弱导数 $\frac{\partial^2 u}{\partial x^2} = 2\delta_0(x)\otimes 1(y)$（分布意义），不在 $L^1_{\mathrm{loc}}$ 中。
+  \end{exbox}
+
+  \begin{block}{启示}
+    \begin{itemize}
+      \item 一阶弱导数存在且属于 $L^1_{\mathrm{loc}}$ 时，弱导数有意义
+      \item 二阶弱导数可能退化为非正则分布（如 $\delta_0$），此时需要分布理论
+      \item Sobolev 空间 $W^{m,p}$ 要求弱导数仍在 $L^p$ 中
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{弱导数与 Sobolev 空间的桥梁}
+  \footnotesize
+  \begin{thmbox}{弱导数 = 分布导数限制在 $L^1_{\mathrm{loc}}$ 中}{equiv}
+    $u\in L^1_{\mathrm{loc}}(\Omega)$ 有弱导数 $D^\alpha u = v \in L^1_{\mathrm{loc}}(\Omega)$ $\iff$ 分布导数 $D^\alpha T_u = T_v$。
+  \end{thmbox}
+
+  \textbf{证明}：
+  \begin{enumerate}
+    \item ($\Rightarrow$) 若 $v$ 是 $u$ 的弱导数，则 $\int u\,D^\alpha\varphi = (-1)^{|\alpha|}\int v\,\varphi$，即 $(D^\alpha T_u)(\varphi) = (-1)^{|\alpha|}T_u(D^\alpha\varphi) = \int v\,\varphi = T_v(\varphi)$。
+    \item ($\Leftarrow$) 若 $D^\alpha T_u = T_v$，则 $(-1)^{|\alpha|}\int u\,D^\alpha\varphi = (D^\alpha T_u)(\varphi)\cdot(-1)^{|\alpha|} = T_v(\varphi)\cdot(-1)^{|\alpha|} = (-1)^{|\alpha|}\int v\,\varphi$。$\qed$
+  \end{enumerate}
+
+  \begin{alertblock}{Sobolev 空间的定义（第 3 章预告）}
+    \[ W^{m,p}(\Omega) = \{u\in L^p(\Omega) : D^\alpha u \in L^p(\Omega),\;\forall|\alpha|\le m\} \]
+    其中 $D^\alpha u$ 是\alert{弱导数}（等价地，分布导数限制在 $L^p$ 中）。
+    \begin{itemize}
+      \item $W^{m,p}$ 装备范数 $\norm{u}_{W^{m,p}} = \left(\sum_{|\alpha|\le m}\norm{D^\alpha u}_{L^p}^p\right)^{1/p}$
+      \item $W^{m,2}(\Omega) = H^m(\Omega)$ 是 Hilbert 空间
+      \item 弱导数是 Sobolev 空间理论的\alert{基石}——它允许我们在 $L^p$ 框架下做微分运算
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+% ============================================================
+% 总结
+% ============================================================
+\section{总结}
+\begin{frame}{第一章总结 \small Summary}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{block}{拓扑与范数}
+      \scriptsize
+      \begin{itemize}
+        \item 拓扑空间 $\to$ TVS $\to$ 赋范空间 $\to$ Banach
+        \item Hilbert 空间（内积 $\to$ 范数）
+        \item 对偶空间 $X'$ 与 Hahn-Banach
+        \item 自反性 $X\cong X''$
+        \item 弱拓扑与弱收敛
+        \item 紧性与一致凸性
+      \end{itemize}
+    \end{block}
+    
+    \begin{block}{分布与弱导数}
+      \scriptsize
+      \begin{itemize}
+        \item 测试函数空间 $\D(\Omega)$
+        \item Schwartz 分布 $\dprime(\Omega)$
+        \item 局部可积 $\to$ 正则分布
+        \item 分布导数（任意阶）
+        \item 弱导数：分布导数限制在 $\Lloc$
+        \item 弱导数是 Sobolev 空间的基石
+      \end{itemize}
+    \end{block}
+    
+    \column{0.5\textwidth}
+    \begin{block}{测度与积分}
+      \scriptsize
+      \begin{itemize}
+        \item $\sigma$-代数 $\to$ Lebesgue 测度
+        \item 可测函数与简单函数逼近
+        \item Lebesgue 积分构造
+        \item 三大收敛定理
+        \item Fubini 与 Radon-Nikodym
+      \end{itemize}
+    \end{block}
+    
+    \begin{block}{函数空间}
+      \scriptsize
+      \begin{itemize}
+        \item $C^m(\Omega)$, $C^m_B$, $C^m_0$
+        \item Hölder 空间 $C^{m,\lambda}$
+        \item Stone-Weierstrass 逼近
+        \item Ascoli-Arzelà 紧性
+        \item 嵌入链：$C^{m,\lambda}\hookrightarrow C^{m,\lambda'}\hookrightarrow C^m$
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+  \begin{center}
+    \vspace{1.5cm}
+    {\Huge\color{deepnavy}\textbf{Thank You}}\\[0.5cm]
+    \begin{tikzpicture}
+      \draw[accentgold, line width=2pt] (0,0) -- (4,0);
+    \end{tikzpicture}\\[0.5cm]
+    {\large\color{royalblue} Sobolev Spaces --- Chapter 1: Preliminaries}\\[0.3cm]
+    {\normalsize\color{darktext} 预备知识 \;·\; 拓扑 \;·\; 测度 \;·\; 积分 \;·\; 分布}
+  \end{center}
+\end{frame}
+
+\end{document}
