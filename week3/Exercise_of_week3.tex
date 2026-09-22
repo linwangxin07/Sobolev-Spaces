@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage{float}
+\usepackage{ctex}   % 只保留一次ctex
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usepackage{multirow}
+\usepackage{multicol}
+% \usepackage{subfigure} % 废弃包，注释/删除！！
+\usepackage{amsmath}
+\usepackage{etaremune}
+\usepackage{enumerate}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{url}
+\usepackage{color}
+\usepackage{bm}
+\usepackage{verbatim}
+\usepackage{geometry}
+\geometry{a4paper, left=2cm, right=2cm, top=2.5cm, bottom=2.5cm}
+\usepackage{tikz,mathdots,yhmath,cancel,array,gensymb,tabularx,extarrows,booktabs}
+% hyperref放到所有包的最后！！
+\usepackage{hyperref}
+
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{defn}[thm]{定义}
+\newtheorem{exam}{例}
+\newtheorem{xca}[thm]{习题}
+\newtheorem{rem}[thm]{注}
+
+\newenvironment{enproof}{\begin{sloppypar}\noindent {\bf 证明：}}{\hspace*{\fill} QED.\end{sloppypar}}
+\newcommand{\dif}{\mathrm{d}}
+
+\begin{document}
+	\title{\Huge 第二周习题 \vspace{1cm}\\}
+	\date{}
+	\maketitle
+	
+	\zihao{4}
+	
+	\begin{enumerate}
+		\item 令 $\sigma>0$, $f_\sigma(x)=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{x^2}{2\sigma^2}}$. 证明: $f_\sigma\to\delta$ 在 $\mathcal{D}'(\mathbb{R})$ 中.	
+		\begin{proof}
+			取 $\phi\in\mathcal{D}(\mathbb{R})$, 则存在 $M>0$ 使得对任意 $x\in\mathbb{R}$ 有 $\lvert\phi(x)\rvert\leq M$.\\
+			任取 $\varepsilon>0$, 由连续性得存在 $\lambda>0$ 使得当 $\lvert x\rvert\leq\lambda$ 时有 $\lvert\phi(x)-\phi(0)\rvert\leq\varepsilon$. 故
+			\begin{align*}
+				\biggl\lvert\langle f_\sigma-\delta,\phi\rangle\biggr\rvert
+				&=\biggl\lvert\int_\mathbb{R}f_\sigma(x)\phi(x)\dif x-\phi(0)\biggr\rvert\\
+				&=\biggl\lvert\int_\mathbb{R}f_\sigma(x)\big(\phi(x)-\phi(0)\big)\dif x\biggr\rvert\\
+				&\leq \int_{|x|\leq\lambda} f_\sigma(x)\lvert\phi(x)-\phi(0)\rvert\dif x
+				+\int_{|x|>\lambda} f_\sigma(x)\lvert\phi(x)-\phi(0)\rvert\dif x \\
+				&\leq \varepsilon \int_{|x|\leq\lambda} f_\sigma(x)\dif x
+				+2M\int_{|x|>\lambda} f_\sigma(x)\dif x \\
+				&\leq \varepsilon + 2M\int_{|x|>\lambda} f_\sigma(x)\dif x.
+			\end{align*}
+			当 $\sigma\to0^+$ 时，第二项趋于0，于是
+			\[
+			\varlimsup_{\sigma\to0^+}\biggl\lvert\langle f_\sigma-\delta,\phi\rangle\biggr\rvert\leq\varepsilon.
+			\]
+			由 $\varepsilon$ 的任意性，$\lim\limits_{\sigma\to0^+}\langle f_\sigma,\phi\rangle=\phi(0)=\langle\delta,\phi\rangle$，即 $f_\sigma\to\delta$ 在 $\mathcal{D}'(\mathbb{R})$。
+		\end{proof}
+	\end{enumerate}	
+	
+\end{document}
