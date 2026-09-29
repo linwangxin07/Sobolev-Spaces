@@ -1,0 +1,319 @@
+\documentclass{article} 
+\usepackage{float} 
+\usepackage{ctex}   % 只保留一次ctex 
+\usepackage{mathrsfs} 
+\usepackage{graphicx} 
+\usepackage{epstopdf} 
+\usepackage{multirow} 
+\usepackage{multicol} 
+% \usepackage{subfigure} % 废弃包，注释/删除！！ 
+\usepackage{amsmath} 
+\usepackage{etaremune} 
+\usepackage{enumerate} 
+\usepackage{amssymb} 
+\usepackage{amsthm} 
+\usepackage{url} 
+\usepackage{color} 
+\usepackage{bm} 
+\usepackage{verbatim} 
+\usepackage{geometry} 
+\geometry{a4paper, left=2cm, right=2cm, top=2.5cm, bottom=2.5cm} 
+\usepackage{tikz,mathdots,yhmath,cancel,array,gensymb,tabularx,extarrows,booktabs} 
+% hyperref放到所有包的最后！！ 
+\usepackage{hyperref} 
+
+\newtheorem{thm}{定理}[section] 
+\newtheorem{lem}[thm]{引理} 
+\newtheorem{cor}[thm]{推论} 
+\newtheorem{prop}[thm]{命题} 
+\newtheorem{defn}[thm]{定义} 
+\newtheorem{exam}{例} 
+\newtheorem{xca}[thm]{习题} 
+\newtheorem{rem}[thm]{注} 
+
+\newenvironment{enproof}{\begin{sloppypar}\noindent {\bf 证明：}}{\hspace*{\fill} QED.\end{sloppypar}} 
+\newcommand{\dif}{\mathrm{d}} 
+
+\begin{document} 
+	\title{\Huge 第四周习题 \vspace{1cm}\\} 
+	\date{} 
+	\maketitle 
+	
+	\zihao{4} 
+	
+	\begin{enumerate} 
+		%=========================================================
+		\item 设 $\alpha>0$, $\beta>0$, $p>0$. 证明
+		\[
+		x^\alpha|\ln x|^\beta\in L^p(0,1).
+		\]
+		
+		\begin{proof} 
+			由 $0<x<1$，有 $|\ln x|=-\ln x$，因此只需证明
+			\[
+			\int_0^1x^{\alpha p}|\ln x|^{\beta p}\dif x<\infty.
+			\]
+			作变量代换
+			\[
+			t=-\ln x,
+			\qquad x=e^{-t},
+			\qquad \dif x=-e^{-t}\dif t.
+			\]
+			当 $x\to0^+$ 时，$t\to+\infty$；当 $x=1$ 时，$t=0$。
+			于是
+			\begin{align*}
+				\int_0^1x^{\alpha p}|\ln x|^{\beta p}\dif x
+				&=\int_0^\infty e^{-\alpha pt}t^{\beta p}e^{-t}\dif t\\
+				&=\int_0^\infty e^{-(\alpha p+1)t}t^{\beta p}\dif t<\infty.
+			\end{align*}
+			
+		\end{proof}
+		
+		
+		%=========================================================
+		\item 证明 Young 不等式。设 $p>1$，$q>1$ 满足
+		\[
+		\frac1p+\frac1q=1.
+		\]
+		证明对任意 $a,b\geq0$，有
+		\[
+		ab\leq\frac{a^p}{p}+\frac{b^q}{q}.
+		\]		
+		
+		\subsection*{方法一：利用凸函数}
+		
+		\begin{proof}
+			考虑函数
+			\[
+			f(x)=\frac{x^p}{p},\qquad x\geq0.
+			\]
+			由于 $p>1$，有
+			\[
+			f''(x)=(p-1)x^{p-2}\geq0,
+			\]
+			所以 $f$ 是凸函数。
+			
+			对任意 $x,y\geq0$，凸函数的切线性质给出
+			\[
+			f(y)\geq f(x)+f'(x)(y-x).
+			\]
+			取 $x=a$，并令
+			\[
+			y=b^{q-1}.
+			\]
+			注意到
+			\[
+			f'(a)=a^{p-1},
+			\]
+			故
+			\begin{align*}
+				\frac{b^{q}}{pq/q}
+				&\geq
+				\frac{a^p}{p}
+				+a^{p-1}\left(b^{q-1}-a\right).
+			\end{align*}
+			不过这种直接代入并不是最简洁的处理方式。更直接地，可以使用 Fenchel--Young 形式。
+			
+			令
+			\[
+			f(x)=\frac{x^p}{p},
+			\]
+			其共轭函数为
+			\[
+			f^*(y)=\frac{y^q}{q}.
+			\]
+			由 Fenchel--Young 不等式
+			\[
+			xy\leq f(x)+f^*(y),
+			\]
+			立即得到
+			\[
+			ab\leq\frac{a^p}{p}+\frac{b^q}{q}.
+			\]
+		\end{proof}
+		
+		
+		\subsection*{方法二：利用加权算术--几何平均不等式}
+		
+		\begin{proof}
+			设
+			\[
+			\lambda=\frac1p,
+			\qquad
+			1-\lambda=\frac1q.
+			\]
+			由于
+			\[
+			\frac1p+\frac1q=1,
+			\]
+			故 $\lambda\in(0,1)$。
+			
+			对 $a,b>0$，考虑两个数
+			\[
+			A=a^p,\qquad B=b^q.
+			\]
+			由加权算术--几何平均不等式，
+			\[
+			\lambda A+(1-\lambda)B
+			\geq A^\lambda B^{1-\lambda}.
+			\]
+			代入 $\lambda=1/p$，得到
+			\begin{align*}
+				\frac{a^p}{p}+\frac{b^q}{q}
+				&\geq
+				(a^p)^{1/p}(b^q)^{1/q}\\
+				&=ab.
+			\end{align*}
+			因此
+			\[
+			ab\leq\frac{a^p}{p}+\frac{b^q}{q}.
+			\]
+			
+			当 $a=0$ 或 $b=0$ 时，不等式显然成立，因此对所有 $a,b\geq0$ 都成立。
+		\end{proof}
+		
+		
+		\subsection*{方法三：利用函数的极值}
+		
+		\begin{proof}
+			固定 $a\geq0$，考虑函数
+			\[
+			F(b)=\frac{a^p}{p}+\frac{b^q}{q}-ab,
+			\qquad b\geq0.
+			\]
+			当 $a=0$ 时结论显然成立。以下设 $a>0$。
+			
+			计算导数，
+			\[
+			F'(b)=b^{q-1}-a,
+			\]
+			以及
+			\[
+			F''(b)=(q-1)b^{q-2}\geq0.
+			\]
+			因此 $F$ 是凸函数，其最小值出现在
+			\[
+			F'(b)=0
+			\]
+			的位置，即
+			\[
+			b^{q-1}=a.
+			\]
+			由于
+			\[
+			q-1=\frac{1}{p-1},
+			\]
+			所以
+			\[
+			b=a^{p-1}.
+			\]
+			代入得到
+			\begin{align*}
+				F(a^{p-1})
+				&=\frac{a^p}{p}
+				+\frac{(a^{p-1})^q}{q}
+				-a^p.
+			\end{align*}
+			注意到
+			\[
+			(p-1)q=p,
+			\]
+			因此
+			\[
+			(a^{p-1})^q=a^p.
+			\]
+			于是
+			\begin{align*}
+				F(a^{p-1})
+				&=\frac{a^p}{p}+\frac{a^p}{q}-a^p\\
+				&=a^p\left(
+				\frac1p+\frac1q-1
+				\right)\\
+				&=0.
+			\end{align*}
+			由于 $F$ 的最小值为 $0$，故对任意 $b\geq0$，
+			\[
+			F(b)\geq0.
+			\]
+			即
+			\[
+			ab\leq\frac{a^p}{p}+\frac{b^q}{q}.
+			\]
+		\end{proof}
+		
+		
+		\subsection*{方法四：利用积分表示}
+		
+		\begin{proof}
+			设 $a,b>0$。注意到
+			\[
+			ab
+			=
+			\int_0^a b\dif x.
+			\]
+			将积分区间按照 $x$ 与 $a^{p-1}$ 的关系进行处理，或者等价地利用函数
+			\[
+			t\longmapsto t^{p-1}
+			\]
+			的单调性，可以得到
+			\[
+			ab
+			\leq
+			\int_0^a x^{p-1}\dif x
+			+
+			\int_0^b y^{q-1}\dif y.
+			\]
+			计算右侧积分，
+			\[
+			\int_0^a x^{p-1}\dif x
+			=\frac{a^p}{p},
+			\qquad
+			\int_0^b y^{q-1}\dif y
+			=\frac{b^q}{q}.
+			\]
+			因此
+			\[
+			ab\leq\frac{a^p}{p}+\frac{b^q}{q}.
+			\]
+		\end{proof}
+		
+		
+		\subsection*{补充：Young 不等式的等号条件}
+		
+		\begin{prop}
+			在
+			\[
+			ab\leq\frac{a^p}{p}+\frac{b^q}{q}
+			\]
+			中，等号成立当且仅当
+			\[
+			a^p=b^q,
+			\]
+			等价地，
+			\[
+			b=a^{p-1}.
+			\]
+		\end{prop}
+		
+		\begin{proof}
+			由加权算术--几何平均不等式，等号成立当且仅当
+			\[
+			a^p=b^q.
+			\]
+			另一方面，由
+			\[
+			(p-1)q=p
+			\]
+			可知
+			\[
+			b^q=a^p
+			\iff
+			b=a^{p/q}
+			=a^{p-1}.
+			\]
+			故结论成立。
+		\end{proof}
+		
+	\end{enumerate}	 
+	
+\end{document}
