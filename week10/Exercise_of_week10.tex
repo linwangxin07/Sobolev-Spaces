@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+% UTF-8；用 XeLaTeX 编译。图形由 TikZ/PGFPlots 绘制，无需外部图片。
+\documentclass{article}
+\usepackage{fontspec}
+% 优先使用 Windows 宋体、黑体；其他系统依次回退到思源及 Fandol 字体。
+\IfFontExistsTF{SimSun}{\setmainfont{SimSun}[BoldFont=SimSun]}{%
+  \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular}}}
+\IfFontExistsTF{SimHei}{\newfontfamily\heiti{SimHei}[BoldFont=SimHei]}{%
+  \IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\heiti{Noto Sans CJK SC}}{\newfontfamily\heiti{FandolHei-Regular}[BoldFont=FandolHei-Bold]}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\newcommand{\heading}[1]{{\heiti\bfseries #1}}
+\newcommand{\zihao}[1]{\fontsize{14}{20}\selectfont}
+\renewcommand{\figurename}{图}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,bm}
+\usepackage{graphicx,float,enumerate,geometry,needspace}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{a4paper,left=2cm,right=2cm,top=2.5cm,bottom=2.5cm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={第十周 Sobolev 空间习题},pdfauthor={}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{9pt}
+\begin{document}
+\title{\heiti\Huge 第十周习题}
+\author{}\date{}
+\maketitle
+\vspace{-1.2cm}
+\zihao{4}
+
+\Needspace{3\baselineskip}\noindent\heading{1. 证明 Sobolev 空间 $W^{m,p}(\Omega)$ 是 Banach 空间。}
+
+\Needspace{3\baselineskip}\noindent\heading{证明。}
+设 $\{u_j\}$ 是 $W^{m,p}(\Omega)$ 中的 Cauchy 列。对于每个满足 $|\alpha|\le m$ 的多重指标 $\alpha$，有
+\[
+\|D^\alpha u_j-D^\alpha u_k\|_{L^p(\Omega)}
+\le\|u_j-u_k\|_{m,p}\longrightarrow0\quad(j,k\to\infty).
+\]
+因此 $\{D^\alpha u_j\}$ 是 $L^p(\Omega)$ 中的 Cauchy 列。由 $L^p(\Omega)$ 的完备性，存在 $u,u_\alpha\in L^p(\Omega)$，使得
+\[
+u_j\longrightarrow u,\qquad D^\alpha u_j\longrightarrow u_\alpha\quad\text{于 }L^p(\Omega),
+\]
+其中取 $u_0=u$。接下来只需证明 $u_\alpha=D^\alpha u$，即各阶导数的极限正是 $u$ 的相应弱导数。
+
+注意 $L^p(\Omega)\subset L^1_{\mathrm{loc}}(\Omega)$，因而每个 $f\in L^p(\Omega)$ 都确定一个分布
+\[
+T_f(\varphi)=\int_\Omega f(x)\varphi(x)\,\dif x,
+\qquad\varphi\in C_c^\infty(\Omega).
+\]
+令 $p'$ 为 $p$ 的共轭指数。对任意固定的 $\varphi\in C_c^\infty(\Omega)$，由 Hölder 不等式，
+\begin{align*}
+|T_{u_j}(\varphi)-T_u(\varphi)|
+&\le\int_\Omega|u_j(x)-u(x)|\,|\varphi(x)|\,\dif x\\
+&\le\|u_j-u\|_{L^p(\Omega)}\|\varphi\|_{L^{p'}(\Omega)}\longrightarrow0.
+\end{align*}
+同理，
+\[
+T_{D^\alpha u_j}(\varphi)\longrightarrow T_{u_\alpha}(\varphi).
+\]
+由于 $D^\alpha\varphi$ 仍属于 $C_c^\infty(\Omega)$，利用分布导数的定义可得
+\begin{align*}
+T_{u_\alpha}(\varphi)
+&=\lim_{j\to\infty}T_{D^\alpha u_j}(\varphi)\\
+&=\lim_{j\to\infty}(-1)^{|\alpha|}T_{u_j}(D^\alpha\varphi)\\
+&=(-1)^{|\alpha|}T_u(D^\alpha\varphi)=(D^\alpha T_u)(\varphi).
+\end{align*}
+这说明 $D^\alpha u=u_\alpha$ 在分布意义下成立。又因为 $u_\alpha\in L^p(\Omega)$，所以 $u\in W^{m,p}(\Omega)$。
+
+最后，当 $1\le p<\infty$ 时，因多重指标的个数有限，
+\[
+\|u_j-u\|_{m,p}^p
+=\sum_{|\alpha|\le m}\|D^\alpha u_j-u_\alpha\|_{L^p(\Omega)}^p\longrightarrow0;
+\]
+当 $p=\infty$ 时，同样有
+\[
+\|u_j-u\|_{m,\infty}
+=\max_{|\alpha|\le m}\|D^\alpha u_j-u_\alpha\|_{L^\infty(\Omega)}\longrightarrow0.
+\]
+所以任意 Cauchy 列都在 $W^{m,p}(\Omega)$ 中收敛，故
+\[
+\boxed{W^{m,p}(\Omega)\text{ 是 Banach 空间。}}
+\]
+
+\bigskip
+\Needspace{3\baselineskip}\noindent\heading{2. 在心形区域上求解 Poisson 方程}
+\[
+\begin{cases}
+-\Delta u=1,&\text{在 }\Omega\text{ 内},\\
+u=0,&\text{在 }\partial\Omega\text{ 上}.
+\end{cases}
+\]
+\heading{区域约定：}采用标准心形线 $r=1-\cos\theta$ 围成的区域，即
+\[
+\Omega=\{(r\cos\theta,r\sin\theta):0<\theta<2\pi,\ 0<r<1-\cos\theta\}.
+\]
+其边界包括原点这一尖点；原点不属于 $\Omega$。采用 $0<\theta<2\pi$ 的极角，保证 $\sin(\theta/2)>0$。这一心形线开口朝右，旋转后与其他朝向的标准心形线等价。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.43\textwidth,height=5.7cm,axis equal image,
+ xmin=-2.12,xmax=.4,ymin=-1.4,ymax=1.4,xlabel={$x$},ylabel={$y$},
+ title={$\Omega:\ 0<r<1-\cos\theta$},title style={font=\small},
+ tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[domain=0:360,samples=241,thick,blue!45!black,fill=blue!6]
+ ({(1-cos(x))*cos(x)},{(1-cos(x))*sin(x)})\closedcycle;
+\addplot[only marks,mark=*,mark size=1.2pt,blue!45!black] coordinates{(0,0)};
+\node[anchor=north east,font=\footnotesize] at (axis cs:0,0){$O$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=.50\textwidth,height=5.7cm,view={-60}{28},
+ xlabel={$x$},ylabel={$y$},zlabel={$u$},title={Exact solution},
+ title style={font=\small},tick label style={font=\footnotesize},
+ label style={font=\small},colormap/viridis,zmin=0,zmax=.4,
+ domain=0:360,y domain=0:1,samples=65,samples y=25,
+ z buffer=sort]
+% x 为极角（度），y 为径向比例，r=y(1-cos x)。
+\addplot3[surf,shader=interp]
+ ({y*(1-cos(x))*cos(x)},
+  {y*(1-cos(x))*sin(x)},
+  {(sqrt(2*y*(1-cos(x)))*sin(x/2)-y*(1-cos(x))*cos(x)-(y*(1-cos(x)))^2)/4});
+\end{axis}
+\end{tikzpicture}
+\caption{心形区域及其上 Poisson 方程的精确解。}
+\end{figure}
+
+\Needspace{3\baselineskip}\noindent\heading{答案。}唯一的经典 Dirichlet 解为
+\[
+\boxed{u(r,\theta)=\frac14\left(\sqrt{2r}\sin\frac\theta2-r\cos\theta-r^2\right).}
+\]
+若记 $r=\sqrt{x^2+y^2}$，则等价的直角坐标表达式为
+\[
+\boxed{u(x,y)=\frac14\left(\sqrt{\sqrt{x^2+y^2}-x}-x-x^2-y^2\right).}
+\]
+该函数属于 $C^\infty(\Omega)\cap C(\overline\Omega)$，并且也是 $H_0^1(\Omega)$ 中唯一的弱解。下面分别推导并验证。
+
+\bigskip
+\Needspace{3\baselineskip}\noindent\heading{（1）构造解。}
+由于 $\Delta(r^2)=\Delta(x^2+y^2)=4$，可先取特解 $-r^2/4$，再补上一个调和函数，即令
+\[
+u=-\frac{r^2}{4}+h,\qquad\Delta h=0.
+\]
+为了满足零边值，应当使 $h=r^2/4$ 在边界上成立。边界方程给出
+\[
+r=1-\cos\theta,\qquad r^2=r-r\cos\theta=r-x.
+\]
+因而在边界上，$\sqrt{r-x}=r$，从而
+\[
+\frac{r^2}{4}=\frac{r-x}{4}=\frac{\sqrt{r-x}-x}{4}.
+\]
+这提示我们取
+\[
+h=\frac14\bigl(\sqrt{r-x}-x\bigr)
+=\frac14\left(\sqrt{2r}\sin\frac\theta2-r\cos\theta\right).
+\]
+这里用到了 $1-\cos\theta=2\sin^2(\theta/2)$，以及 $\sin(\theta/2)>0$。
+
+\Needspace{3\baselineskip}\noindent\heading{（2）验证微分方程。}
+记 $F(r,\theta)=\sqrt{2r}\sin(\theta/2)$。利用极坐标下的 Laplace 算子，
+\[
+\Delta F=F_{rr}+\frac1rF_r+\frac1{r^2}F_{\theta\theta}.
+\]
+分别计算
+\[
+F_r=\frac{\sqrt2}{2}r^{-1/2}\sin\frac\theta2,\qquad
+F_{rr}=-\frac{\sqrt2}{4}r^{-3/2}\sin\frac\theta2,
+\]
+\[
+F_{\theta\theta}=-\frac{\sqrt2}{4}r^{1/2}\sin\frac\theta2.
+\]
+因此
+\[
+\Delta F=\sqrt2\,r^{-3/2}\sin\frac\theta2
+\left(-\frac14+\frac12-\frac14\right)=0.
+\]
+又因为 $r\cos\theta=x$，有 $\Delta x=0$，故 $\Delta h=0$，从而
+\[
+-\Delta u=-\frac14\bigl(\Delta F-\Delta x-\Delta r^2\bigr)=1.
+\]
+\Needspace{3\baselineskip}\noindent\heading{（3）验证边界及唯一性。}
+当 $r=1-\cos\theta$ 时，$F=r$，于是
+\[
+u=\frac14(r-r\cos\theta-r^2)=\frac r4(1-\cos\theta-r)=0.
+\]
+在尖点处，由显式公式有 $u(x,y)\to0$ 当 $(x,y)\to(0,0)$。因此 $u$ 连续延拓至整个边界且边值为零。若有另一经典解，两解之差在 $\Omega$ 内调和，在 $\overline\Omega$ 上连续且边值为零；由最大值原理，两解相同。
+
+\bigskip
+\Needspace{3\baselineskip}\noindent\heading{（4）验证它也是 $H_0^1(\Omega)$ 中的弱解。}
+
+由于边界有尖点，这里直接用 $H_0^1$ 的定义处理零边界条件。
+首先，$\Omega$ 有界，且 $u\in C(\overline\Omega)$，所以 $u\in L^2(\Omega)$。由前面定义的 $F$ 及其导数，
+\[
+|\nabla F|^2=F_r^2+\frac1{r^2}F_\theta^2
+=\frac1{2r}\left(\sin^2\frac\theta2+\cos^2\frac\theta2\right)=\frac1{2r}.
+\]
+于是
+\[
+|\nabla u|^2\le\frac3{16}\bigl(|\nabla F|^2+|\nabla x|^2+|\nabla r^2|^2\bigr)
+=\frac3{16}\left(\frac1{2r}+1+4r^2\right).
+\]
+注意 $r<2$，而极坐标面积元为 $r\,\dif r\,\dif\theta$，故
+\[
+\int_\Omega\frac1r\,\dif x\,\dif y
+=\int_0^{2\pi}\int_0^{1-\cos\theta}1\,\dif r\,\dif\theta=2\pi<\infty.
+\]
+所以 $\nabla u\in L^2(\Omega)$。又因 $u$ 在内部光滑，其经典导数也是弱导数，因此 $u\in H^1(\Omega)$。
+
+进一步，令 $s=\sqrt{r-x}$。在 $\Omega$ 内，
+\[
+s^2=r(1-\cos\theta)>r^2,\qquad s>r,
+\]
+从而
+\[
+u=\frac14(s-x-r^2)=\frac14(s-r)(1+s+r)>0.
+\]
+对 $\varepsilon>0$，定义 $u_\varepsilon=(u-\varepsilon)_+$。由于 $u$ 连续且在边界上为零，$u_\varepsilon$ 的支集紧含于 $\Omega$。由 Sobolev 函数的截断法则，$u_\varepsilon\in H^1(\Omega)$；在区域内部作磨光，即知 $u_\varepsilon\in H_0^1(\Omega)$。此外，
+\[
+\|u-u_\varepsilon\|_{L^2(\Omega)}^2\le\varepsilon^2|\Omega|\longrightarrow0,
+\]
+\[
+\|\nabla u-\nabla u_\varepsilon\|_{L^2(\Omega)}^2
+=\int_{\{u\le\varepsilon\}}|\nabla u|^2\longrightarrow0.
+\]
+最后一步由 $u>0$ 和支配收敛定理得到。因此 $u_\varepsilon\to u$ 于 $H^1(\Omega)$，由闭性可知 $u\in H_0^1(\Omega)$。
+
+对任意 $\varphi\in C_c^\infty(\Omega)$，由分部积分及 $-\Delta u=1$，
+\[
+\int_\Omega\nabla u\cdot\nabla\varphi\,\dif x\,\dif y
+=\int_\Omega\varphi\,\dif x\,\dif y.
+\]
+通过 $C_c^\infty(\Omega)$ 在 $H_0^1(\Omega)$ 中的稠密性，该等式对所有 $\varphi\in H_0^1(\Omega)$ 均成立。若 $u_1,u_2$ 为两个弱解，取测试函数 $u_1-u_2$，便有 $\|\nabla(u_1-u_2)\|_2^2=0$，再由 Poincaré 不等式得 $u_1=u_2$。
+\end{document}
