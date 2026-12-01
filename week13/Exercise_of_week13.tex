@@ -1,0 +1,303 @@
+% 编译方式：XeLaTeX（至少编译两次，以更新总页数）。
+% 文档版式参考《现代偏微分方程》课程的两份课堂笔记。
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\geometry{left=2.15cm,right=2.15cm,top=2.05cm,bottom=1.95cm,
+          headheight=16pt,headsep=12pt,footskip=23pt}
+
+% 优先调用系统宋体和黑体；没有时选用同类字体。
+\IfFontExistsTF{SimSun}{%
+  \IfFontExistsTF{SimHei}
+    {\setmainfont[BoldFont=SimHei]{SimSun}}
+    {\setmainfont[AutoFakeBold=2]{SimSun}}%
+}{%
+  \IfFontExistsTF{Noto Serif CJK SC}
+    {\setmainfont[BoldFont=Noto Sans CJK SC]{Noto Serif CJK SC}}
+    {\setmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}}%
+}
+\IfFontExistsTF{SimHei}{\setsansfont{SimHei}}{%
+  \IfFontExistsTF{Noto Sans CJK SC}
+    {\setsansfont{Noto Sans CJK SC}}
+    {\setsansfont{FandolHei-Regular.otf}}%
+}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+
+\definecolor{noteblue}{HTML}{263F4D}
+\definecolor{mutedblue}{HTML}{536B76}
+\definecolor{notefill}{HTML}{EDF2F3}
+\definecolor{noteframe}{HTML}{C2D0D5}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{{\small\color{mutedblue}\sffamily Sobolev 空间}}
+\fancyhead[R]{{\small\color{mutedblue}\sffamily 第 13 周作业}}
+\fancyfoot[C]{{\small\thepage\,/\,\pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{noteblue}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.1em plus .2em}{.5em}
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{noteblue}}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{.85em plus .2em}{.35em}
+
+\linespread{1.09}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.12em}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 2pt minus 1pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\proofnamecn}{\noindent{\sffamily\bfseries 证明.}\quad}
+
+\begin{document}
+
+\begin{center}
+  {\small\sffamily\color{mutedblue} Sobolev 空间\quad /\quad 第 13 周作业}\par
+  \vspace{0.5em}
+  {\LARGE\sffamily\bfseries 引理 4.23 与引理 4.24 的证明}\par
+  \vspace{0.45em}
+  {\small Adams--Fournier, Sobolev Spaces, 第二版，第 95--98 页}
+\end{center}
+\vspace{0.3em}
+
+\noindent\setlength{\fboxsep}{8pt}%
+\fcolorbox{noteframe}{notefill}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    {\sffamily\bfseries\color{noteblue}证明思路}\par\vspace{0.2em}
+    先由混合范数 Hölder 不等式证明平均引理，再利用区域分解、一维估计、
+    光滑逼近和插值，证明所要求的 Sobolev 嵌入。
+  }%
+}
+
+\section{引理 4.23：平均引理}
+
+\noindent{\sffamily\bfseries 引理 4.23.}\quad
+设 $\Omega\subset\R^n$ 为区域，$n\ge 2$，$1\le k\le n$ 为整数。
+令 $S$ 为所有满足
+\[
+  1\le \kappa_1<\cdots<\kappa_k\le n
+\]
+的 $k$ 元组 $\kappa=(\kappa_1,\ldots,\kappa_k)$ 所组成的集合。记
+\[
+  x_\kappa=(x_{\kappa_1},\ldots,x_{\kappa_k}),\quad
+  \Omega_\kappa=\{x_\kappa:x\in\Omega\}\subset\R^k,\quad
+  \lambda=\binom{n-1}{k-1}.
+\]
+若对每个 $\kappa\in S$ 都有 $F_\kappa\in L^\lambda(\Omega_\kappa)$，则
+\[
+  F(x)=\prod_{\kappa\in S}F_\kappa(x_\kappa)\in L^1(\Omega),
+  \qquad
+  \|F\|_{L^1(\Omega)}
+  \le\prod_{\kappa\in S}\|F_\kappa\|_{L^\lambda(\Omega_\kappa)}.
+\]
+因此，记 $\dd x_\kappa=\mathrm{d}x_{\kappa_1}\cdots\mathrm{d}x_{\kappa_k}$，也有
+\[
+  \left(\int_\Omega |F(x)|\dd x\right)^\lambda
+  \le \prod_{\kappa\in S}
+  \int_{\Omega_\kappa}|F_\kappa(x_\kappa)|^\lambda\dd x_\kappa.
+\]
+
+\proofnamecn
+对每个 $\kappa\in S$，将 $F_\kappa$ 在 $\Omega_\kappa$ 之外延拓为零，
+所得函数记为 $\widetilde F_\kappa$。把 $\widetilde F_\kappa(x_\kappa)$
+看作 $\R^n$ 上的函数：它只依赖下标属于 $\kappa$ 的坐标。
+
+对每个 $\kappa\in S$ 和 $1\le i\le n$，取
+\[
+  p_{\kappa,i}=
+  \begin{cases}
+    \lambda, & i\in\{\kappa_1,\ldots,\kappa_k\},\\
+    \infty, & i\notin\{\kappa_1,\ldots,\kappa_k\}.
+  \end{cases}
+\]
+记 $\boldsymbol p_\kappa=(p_{\kappa,1},\ldots,p_{\kappa,n})$。
+固定坐标下标 $i$，要构造包含 $i$ 的 $\kappa$，只需从其余 $n-1$ 个
+下标中选出 $k-1$ 个，因而恰有 $\lambda$ 个这样的 $\kappa$。约定
+$1/\infty=0$，于是对每个 $i$ 都有
+\[
+  \sum_{\kappa\in S}\frac1{p_{\kappa,i}}=\frac{\lambda}{\lambda}=1.
+\]
+
+记 $L^{\boldsymbol p_\kappa}(\R^n)$ 的混合范数为依次对
+$x_1,\ldots,x_n$ 取相应 $L^{p_{\kappa,i}}$ 范数所得的范数；当指数为
+$\infty$ 时取本性上确界。由上述逐坐标的指数关系，对各变量依次应用
+Hölder 不等式，得到混合范数 Hölder 不等式
+\[
+  \left\|\prod_{\kappa\in S}\widetilde F_\kappa(x_\kappa)
+  \right\|_{L^1(\R^n)}
+  \le \prod_{\kappa\in S}
+  \|\widetilde F_\kappa(x_\kappa)\|_{L^{\boldsymbol p_\kappa}(\R^n)}.
+\]
+由于 $\widetilde F_\kappa(x_\kappa)$ 不依赖 $i\notin\kappa$ 的坐标，
+对这些坐标取 $L^\infty$ 范数不改变函数；对其余坐标依次取
+$L^\lambda$ 范数。因此
+\[
+  \|\widetilde F_\kappa(x_\kappa)\|_{L^{\boldsymbol p_\kappa}(\R^n)}
+  =\|F_\kappa\|_{L^\lambda(\Omega_\kappa)}.
+\]
+在 $\Omega$ 上，各零延拓函数与原函数相同，所以
+\[
+  \|F\|_{L^1(\Omega)}
+  \le \left\|\prod_{\kappa\in S}\widetilde F_\kappa(x_\kappa)
+  \right\|_{L^1(\R^n)}
+  \le \prod_{\kappa\in S}\|F_\kappa\|_{L^\lambda(\Omega_\kappa)}.
+\]
+右端有限，故 $F\in L^1(\Omega)$。对两端取 $\lambda$ 次方，即得积分形式。
+\hfill $\square$
+
+\section{引理 4.24：$W^{1,1}$ 到 $L^p$ 的嵌入}
+
+\noindent{\sffamily\bfseries 引理 4.24.}\quad
+设 $\Omega\subset\R^n$ 为满足锥条件的区域，$n\ge2$。对每个
+$1\le p\le n/(n-1)$，有连续嵌入
+\[
+  W^{1,1}(\Omega)\hookrightarrow L^p(\Omega).
+\]
+也就是说，存在与 $u$ 无关的常数 $C>0$，使得
+\[
+  \|u\|_{L^p(\Omega)}\le C\|u\|_{W^{1,1}(\Omega)},
+  \qquad u\in W^{1,1}(\Omega).
+\]
+下面使用范数
+\[
+  \|u\|_{W^{1,1}(\Omega)}
+  =\|u\|_{L^1(\Omega)}+\sum_{j=1}^{n}\|\partial_j u\|_{L^1(\Omega)}.
+\]
+
+\proofnamecn
+先证明临界指数 $q=n/(n-1)$ 的嵌入。
+
+\noindent{\sffamily\bfseries 第一步：利用区域分解归约。}\quad
+由教材引理 4.22，$\Omega$ 可以写成有限个开集的并
+\[
+  \Omega=\bigcup_{r=1}^{N}\Omega_r,
+  \qquad
+  \Omega_r=\bigcup_{a\in A_r}(a+P_r),
+\]
+其中每个 $P_r$ 是固定的开平行六面体。对每个 $r$ 作适当的可逆线性
+变换，可将 $P_r$ 变为边长为 $1$、边平行于坐标轴的开立方体
+$Q=(0,1)^n$。具体地，若 $T_rP_r=Q$，令 $v(y)=u(T_r^{-1}y)$，则变量
+代换及弱导数的线性变换公式给出
+\[
+  \|u\|_{L^q(\Omega_r)}
+  =|\det T_r|^{-1/q}\|v\|_{L^q(T_r\Omega_r)},\qquad
+  \|v\|_{W^{1,1}(T_r\Omega_r)}
+  \le C_r\|u\|_{W^{1,1}(\Omega_r)}.
+\]
+因而只需先在形如
+\[
+  D=\bigcup_{a\in A}(a+Q)
+\]
+的开集上证明临界指数估计，常数在变回原坐标时允许改变。
+
+\noindent{\sffamily\bfseries 第二步：沿坐标方向的一维估计。}\quad
+先取 $u\in C^\infty(D)\cap W^{1,1}(D)$。若 $f\in C^1((a,a+1))$，
+则对任意 $t_0,t\in(a,a+1)$，由微积分基本定理，
+\[
+  |f(t_0)|\le |f(t)|+\int_a^{a+1}|f'(s)|\dd s.
+\]
+对 $t$ 在 $(a,a+1)$ 上积分，得到
+\[
+  |f(t_0)|\le\int_a^{a+1}\bigl(|f(t)|+|f'(t)|\bigr)\dd t.
+\]
+上述积分允许取值 $+\infty$，此时不等式仍然成立。
+
+对 $j=1,\ldots,n$，以 $\widehat x_j$ 表示从 $x$ 中去掉第 $j$ 个分量
+后得到的点，以 $\Pi_jD$ 表示 $D$ 在其余 $n-1$ 个坐标上的投影，记截面
+\[
+  \ell_j(\widehat x_j)
+  =\{t\in\R:(x_1,\ldots,x_{j-1},t,x_{j+1},\ldots,x_n)\in D\}.
+\]
+每个 $x\in D$ 都属于某个 $a+Q$，故 $\ell_j(\widehat x_j)$ 包含一个
+长度为 $1$ 且含 $x_j$ 的开区间。在该区间应用上一维不等式，得到
+\[
+  |u(x)|\le
+  \int_{\ell_j(\widehat x_j)}
+  \bigl(|u(t,\widehat x_j)|+|\partial_j u(t,\widehat x_j)|\bigr)\dd t.
+\]
+其中 $u(t,\widehat x_j)$ 表示将 $t$ 放回第 $j$ 个坐标后的函数值。
+
+\noindent{\sffamily\bfseries 第三步：应用平均引理。}\quad
+在 $\Pi_jD$ 上定义
+\[
+  u_j(\widehat x_j)=
+  \left(\int_{\ell_j(\widehat x_j)}
+  \bigl(|u(t,\widehat x_j)|+|\partial_j u(t,\widehat x_j)|\bigr)\dd t
+  \right)^{1/(n-1)}.
+\]
+由 Fubini 定理，$u_j$ 几乎处处有限，并且
+\begin{align*}
+  \|u_j\|_{L^{n-1}(\Pi_jD)}^{n-1}
+  &=\int_{\Pi_jD}|u_j(\widehat x_j)|^{n-1}\dd\widehat x_j\\
+  &=\|u\|_{L^1(D)}+\|\partial_j u\|_{L^1(D)}
+  \le \|u\|_{W^{1,1}(D)}.
+\end{align*}
+上一步的不等式给出 $|u(x)|^{1/(n-1)}\le u_j(\widehat x_j)$。
+将 $j=1,\ldots,n$ 的不等式相乘，可得
+\[
+  |u(x)|^{n/(n-1)}\le\prod_{j=1}^{n}u_j(\widehat x_j).
+\]
+在引理 4.23 中取 $k=n-1$，这时 $\lambda=n-1$，各 $k$ 元组分别对应于
+去掉一个坐标。将每个 $u_j$ 在 $\Pi_jD$ 之外延拓为零，并在 $\R^n$ 上
+应用该引理，得到
+\begin{align*}
+  \int_D |u(x)|^{n/(n-1)}\dd x
+  &\le\prod_{j=1}^{n}
+    \left(\int_{\Pi_jD}|u_j(\widehat x_j)|^{n-1}
+      \dd\widehat x_j\right)^{1/(n-1)}\\
+  &\le \|u\|_{W^{1,1}(D)}^{n/(n-1)}.
+\end{align*}
+因此，若 $q=n/(n-1)$，则
+\[
+  \|u\|_{L^q(D)}\le \|u\|_{W^{1,1}(D)}.
+\]
+
+\noindent{\sffamily\bfseries 第四步：光滑逼近、回到原区域及插值。}\quad
+对任意 $u\in W^{1,1}(D)$，由光滑函数的稠密性，存在
+$u_m\in C^\infty(D)\cap W^{1,1}(D)$，使得
+$u_m\to u$ 于 $W^{1,1}(D)$。对 $u_m-u_\ell$ 应用上面的估计，得知
+$(u_m)$ 在 $L^q(D)$ 中为 Cauchy 列。其 $L^q$ 极限与 $L^1$ 极限
+$u$ 作为函数等价类相同，故同一估计对 $u$ 仍成立。
+
+将估计通过前述可逆线性变换应用到各 $\Omega_r$，并利用有限覆盖及
+$\|u\|_{W^{1,1}(\Omega_r)}\le\|u\|_{W^{1,1}(\Omega)}$，得到
+\[
+  \|u\|_{L^q(\Omega)}
+  \le C\|u\|_{W^{1,1}(\Omega)},\qquad
+  q=\frac{n}{n-1}.
+\]
+对 $1\le p\le q$，取 $0\le\theta\le1$ 使
+\[
+  \frac1p=\frac{\theta}{1}+\frac{1-\theta}{q}.
+\]
+由 $L^p$ 插值不等式及上面的临界指数估计，
+\[
+  \|u\|_{L^p(\Omega)}
+  \le \|u\|_{L^1(\Omega)}^\theta\|u\|_{L^q(\Omega)}^{1-\theta}
+  \le C^{1-\theta}\|u\|_{W^{1,1}(\Omega)}.
+\]
+这便证明了所要求的全部指数范围，包括两个端点。\hfill $\square$
+
+\vspace{0.5em}
+\noindent\fcolorbox{noteframe}{notefill}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    {\sffamily\bfseries\color{noteblue}关于教材中的幂次}\par\vspace{0.2em}
+    教材第 97 页在定义 $u_j$ 后，个别范数下标、指数及乘积的幂次与
+    上下文不一致。上面根据 $u_j$ 的定义和引理 4.23 写出相容的形式；
+    特别地，$|u|^{1/(n-1)}\le u_j$，且平均引理给出的各积分需取
+    $1/(n-1)$ 次方。
+  }%
+}
+
+\end{document}
