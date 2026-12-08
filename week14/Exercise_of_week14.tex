@@ -1,0 +1,334 @@
+% !TeX program = xelatex
+% 使用 XeLaTeX 编译两次，以更新页码。
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\usepackage{xcolor,geometry,fancyhdr,lastpage,titlesec,needspace}
+\geometry{left=2.15cm,right=2.15cm,top=2.05cm,bottom=1.95cm,
+          headheight=16pt,headsep=12pt,footskip=23pt}
+
+% 正文使用宋体，标题使用黑体；没有相应系统字体时使用同类字体。
+\IfFontExistsTF{SimSun}{%
+  \IfFontExistsTF{SimHei}
+    {\setmainfont[BoldFont=SimHei]{SimSun}}
+    {\setmainfont[AutoFakeBold=2]{SimSun}}%
+}{%
+  \IfFontExistsTF{Noto Serif CJK SC}
+    {\setmainfont[BoldFont=Noto Sans CJK SC]{Noto Serif CJK SC}}
+    {\setmainfont[BoldFont=FandolHei-Regular.otf]{FandolSong-Regular.otf}}%
+}
+\IfFontExistsTF{SimHei}{\setsansfont{SimHei}}{%
+  \IfFontExistsTF{Noto Sans CJK SC}
+    {\setsansfont{Noto Sans CJK SC}}
+    {\setsansfont{FandolHei-Regular.otf}}%
+}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+
+\definecolor{noteblue}{HTML}{263F4D}
+\definecolor{mutedblue}{HTML}{536B76}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{{\small\color{mutedblue}\sffamily Sobolev 空间}}
+\fancyhead[R]{{\small\color{mutedblue}\sffamily 第 14 周作业}}
+\fancyfoot[C]{{\small\thepage\,/\,\pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{noteblue}}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.1em plus .2em}{.5em}
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{noteblue}}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{.85em plus .2em}{.35em}
+\linespread{1.09}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.12em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 2pt minus 1pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cnproof}{\noindent{\sffamily\bfseries 证明.}\quad}
+
+\begin{document}
+\begin{center}
+  {\small\sffamily\color{mutedblue} Sobolev 空间\quad /\quad 第 14 周作业}\par
+  \vspace{0.5em}
+  {\LARGE\sffamily\bfseries 第十四周习题}\par
+  \vspace{0.45em}
+  {\small 弱导数与 Sobolev 不等式}
+\end{center}
+\vspace{0.3em}
+
+\section{幂函数的一阶弱导数}
+
+\noindent{\sffamily\bfseries 题目.}\quad
+设 $\Omega\subset\R^n$ 为开集，$1\le p<\infty$，$s\ge1$，实值函数
+\[
+  u\in W^{1,p}_{\loc}(\Omega)\cap L^\infty_{\loc}(\Omega).
+\]
+证明 $|u|^s\in W^{1,p}_{\loc}(\Omega)$，并求其一阶弱导数。
+
+\noindent{\sffamily\bfseries 解.}\quad
+约定
+\[
+  \sgn t=\begin{cases}
+    1,&t>0,\\
+    0,&t=0,\\
+    -1,&t<0.
+  \end{cases}
+\]
+则对 $j=1,\ldots,n$，弱导数由下式给出：
+\[
+  \partial_j(|u|^s)=
+  \begin{cases}
+    s|u|^{s-1}\sgn(u)\,\partial_j u,&s>1,\\
+    \sgn(u)\,\partial_j u,&s=1.
+  \end{cases}
+\]
+等式在 $\Omega$ 中除一个零测集外成立。特别地，在 $\{u=0\}$ 上，
+右端约定为零；当 $s>1$ 且 $u\ne0$ 时，第一行也可写作
+$s|u|^{s-2}u\,\partial_j u$。
+特别地，若 $u\in W^{1,p}(\Omega)\cap L^\infty(\Omega)$，则
+$|u|^s\in W^{1,p}(\Omega)$，上述弱导数公式在整个 $\Omega$ 上成立。
+
+\cnproof
+先说明所用的复合函数求导法则。若 $F\in C^1(\R)$、$F(0)=0$ 且
+$F'$ 有界，那么
+\[
+  F(u)\in W^{1,p}_{\loc}(\Omega),\qquad
+  \partial_j(F(u))=F'(u)\partial_j u.
+\]
+事实上，对任意 $V\Subset\Omega$，以光滑函数 $u_k$ 在 $W^{1,p}(V)$ 中逼近
+$u$，并取子列使 $u_k\to u$ 除一个零测集外成立。由 $F'$ 有界，
+$F(u_k)\to F(u)$ 于 $L^p(V)$。而通常的链式法则及连续性给出
+\[
+  \partial_j(F(u_k))=F'(u_k)\partial_j u_k
+  \longrightarrow F'(u)\partial_j u\quad\text{于 }L^p(V).
+\]
+这里把导数乘积的差拆成两项：一项由 $\partial_j u_k\to\partial_j u$
+及 $F'$ 有界得到收敛，另一项由控制收敛定理得到收敛。由弱导数的
+定义即可得到所述法则。
+
+\needspace{6\baselineskip}
+当 $s>1$ 时，固定 $V\Subset\Omega$ 并取
+$R>\|u\|_{L^\infty(V)}$。将 $|t|^s$ 在 $[-R,R]$ 之外用端点处的切线
+延拓，得到一个导数有界、在原点为零的 $C^1$ 函数。应用上述法则，
+在 $V$ 上便有
+\[
+  \partial_j(|u|^s)=s|u|^{s-1}\sgn(u)\,\partial_j u.
+\]
+由于 $V$ 是任意的，这个公式在整个 $\Omega$ 中成立。
+若 $u$ 整体有界且属于 $W^{1,p}(\Omega)$，利用
+$|u|^s\le\|u\|_{L^\infty(\Omega)}^{s-1}|u|$ 以及相应的导数估计，
+便知 $|u|^s\in W^{1,p}(\Omega)$。
+
+当 $s=1$ 时，对 $\varepsilon>0$ 取
+\[
+  F_\varepsilon(t)=\sqrt{t^2+\varepsilon^2}-\varepsilon.
+\]
+它满足上述法则的条件，并且
+\[
+  \partial_j(F_\varepsilon(u))
+  =\frac{u}{\sqrt{u^2+\varepsilon^2}}\,\partial_j u.
+\]
+在每个 $V\Subset\Omega$ 上，$F_\varepsilon(u)\to |u|$ 于 $L^p(V)$；
+右端由控制收敛定理在 $L^p(V)$ 中趋于
+$\sgn(u)\partial_j u$。令 $\varepsilon\downarrow0$，即得 $s=1$ 的公式。
+此时若 $u\in W^{1,p}(\Omega)$，同一公式也直接给出
+$|u|\in W^{1,p}(\Omega)$。
+\hfill $\square$
+
+\needspace{5\baselineskip}
+\noindent{\sffamily\bfseries 关于 $0<s<1$.}\quad
+仅有上述 $u$ 的条件时，结论不一定成立。例如取
+$\Omega=(-1,1)$、$u(x)=x$、$p=2$。当 $0<s\le\frac12$ 时，
+$u\in W^{1,2}(\Omega)\cap L^\infty(\Omega)$，但 $|x|^s\notin W^{1,2}(\Omega)$：
+其在 $x\ne0$ 处的导数为 $s|x|^{s-1}\sgn x$，在原点附近不属于 $L^2$。
+若另外要求对每个 $V\Subset\Omega$ 存在 $c_V>0$ 使 $|u|\ge c_V$
+在 $V$ 中除一个零测集外成立，则可在 $u$ 的局部取值范围外光滑截断
+$|t|^s$，由同一复合函数法则得到
+$\partial_j(|u|^s)=s|u|^{s-1}\sgn(u)\partial_j u$。
+
+\section{定理 4.31：Sobolev 不等式}
+
+\noindent{\sffamily\bfseries 题目.}\quad
+重述教材定理 4.31 及其证明。
+
+\noindent{\sffamily\bfseries 定理 4.31.}\quad
+设 $n\ge2$、$m\ge1$ 为整数，$1\le p<\infty$，且 $mp<n$。
+对 $\phi\in C_c^\infty(\R^n)$，记其 $m$ 阶齐次半范数为
+\[
+  |\phi|_{m,p,\R^n}
+  =\left(\sum_{|\alpha|=m}
+    \int_{\R^n}|D^\alpha\phi(x)|^p\dd x\right)^{1/p}.
+\]
+设 $1\le q<\infty$。存在与 $\phi$ 无关的有限常数 $K$，使得对所有
+$\phi\in C_c^\infty(\R^n)$ 都有
+\[
+  \|\phi\|_{L^q(\R^n)}\le K|\phi|_{m,p,\R^n},
+\]
+当且仅当
+\[
+  q=p^*:=\frac{np}{n-mp}.
+\]
+当 $q=p^*$ 时，这个估计称为 Sobolev 不等式，常数 $K$ 可只依赖于
+$n,m,p$。以下先对实值试验函数证明，最后说明复值情形。
+
+\cnproof
+证明沿教材第 101 至 103 页的思路进行，并补出高阶情形的归纳步骤。
+
+\subsection*{一、指数的必要性}
+
+取非零的 $\phi\in C_c^\infty(\R^n)$，对 $t>0$ 令
+$\phi_t(x)=\phi(tx)$。变量代换给出
+\[
+  \|\phi_t\|_{L^q(\R^n)}
+    =t^{-n/q}\|\phi\|_{L^q(\R^n)},\qquad
+  |\phi_t|_{m,p,\R^n}
+    =t^{m-n/p}|\phi|_{m,p,\R^n}.
+\]
+若定理中的估计对所有试验函数成立，将 $\phi_t$ 代入并整理，得到
+\[
+  \|\phi\|_{L^q(\R^n)}
+  \le Kt^{m-n/p+n/q}|\phi|_{m,p,\R^n}
+  \qquad(t>0).
+\]
+左端为正。若 $t$ 的指数为正，令 $t\downarrow0$ 得到矛盾；若指数
+为负，令 $t\to\infty$ 也得到矛盾。因此
+\[
+  m-\frac np+\frac nq=0,
+  \qquad\text{即}\qquad
+  \frac1q=\frac1p-\frac mn,\qquad
+  q=\frac{np}{n-mp}.
+\]
+
+\subsection*{二、一阶且 $p=1$ 的情形}
+
+我们使用教材第 95 页的引理 4.23（平均引理），只需其 $k=n-1$
+的情形：令 $\widehat x_j$ 表示从 $x=(x_1,\ldots,x_n)$ 中去掉第 $j$
+个分量所得的点。若各非负函数 $f_j\in L^{n-1}(\R^{n-1})$，则
+\[
+  \int_{\R^n}\prod_{j=1}^n f_j(\widehat x_j)\dd x
+  \le\prod_{j=1}^n
+    \left(\int_{\R^{n-1}}f_j(\widehat x_j)^{n-1}
+      \dd\widehat x_j\right)^{1/(n-1)}.
+\]
+
+对 $\phi\in C_c^\infty(\R^n)$，定义
+\[
+  f_j(\widehat x_j)=
+  \left(\int_{\R}|\partial_j\phi(x_1,\ldots,x_{j-1},t,
+      x_{j+1},\ldots,x_n)|\dd t\right)^{1/(n-1)}.
+\]
+由 Fubini 定理，
+\[
+  \int_{\R^{n-1}}f_j^{n-1}\dd\widehat x_j
+  =\|\partial_j\phi\|_{L^1(\R^n)}.
+\]
+沿第 $j$ 个坐标方向应用微积分基本定理，并利用 $\phi$ 的紧支撑，
+得到
+\[
+  |\phi(x)|\le\int_{\R}|\partial_j\phi(x_1,\ldots,x_{j-1},t,
+      x_{j+1},\ldots,x_n)|\dd t
+  =f_j(\widehat x_j)^{n-1}.
+\]
+将上述 $n$ 个不等式各取 $1/(n-1)$ 次方后相乘，再应用平均引理，得
+\[
+  \int_{\R^n}|\phi|^{n/(n-1)}\dd x
+  \le\prod_{j=1}^n
+      \|\partial_j\phi\|_{L^1(\R^n)}^{1/(n-1)}.
+\]
+两端取 $(n-1)/n$ 次方，并使用算术几何平均不等式，得到
+\[
+  \|\phi\|_{L^{n/(n-1)}(\R^n)}
+  \le\prod_{j=1}^n\|\partial_j\phi\|_{L^1(\R^n)}^{1/n}
+  \le\frac1n\sum_{j=1}^n\|\partial_j\phi\|_{L^1(\R^n)}.
+\]
+
+这个估计也适用于紧支撑的 $v\in W^{1,1}(\R^n)$。的确，取标准光滑化
+$v_\varepsilon$，则 $v_\varepsilon\in C_c^\infty(\R^n)$ 且
+$v_\varepsilon\to v$ 于 $W^{1,1}(\R^n)$。对差
+$v_\varepsilon-v_\delta$ 应用上式可知，$v_\varepsilon$ 在
+$L^{n/(n-1)}(\R^n)$ 中也是 Cauchy 列；其极限与 $v$ 相同。因此可以
+令 $\varepsilon\downarrow0$，得到
+\[
+  \|v\|_{L^{n/(n-1)}(\R^n)}
+  \le\frac1n\sum_{j=1}^n\|\partial_jv\|_{L^1(\R^n)}.
+\]
+
+\subsection*{三、一阶且 $1<p<n$ 的情形}
+
+令
+\[
+  p^*=\frac{np}{n-p},\qquad
+  s=\frac{(n-1)p^*}{n}=\frac{(n-1)p}{n-p},\qquad
+  p'=\frac{p}{p-1}.
+\]
+其中 $s>1$，并且
+\[
+  \frac{ns}{n-1}=p^*,\qquad (s-1)p'=p^*.
+\]
+对实值 $\phi\in C_c^\infty(\R^n)$，由第 1 题，
+$|\phi|^s$ 是紧支撑的 $W^{1,1}(\R^n)$ 函数，且
+\[
+  \partial_j(|\phi|^s)
+  =s|\phi|^{s-1}\sgn(\phi)\partial_j\phi.
+\]
+将上一部分的估计应用于 $|\phi|^s$，再用 Hölder 不等式，得到
+\begin{align*}
+  \|\phi\|_{L^{p^*}(\R^n)}^s
+  &\le\frac{s}{n}\sum_{j=1}^n
+    \int_{\R^n}|\phi|^{s-1}|\partial_j\phi|\dd x\\
+  &\le\frac{s}{n}\|\phi\|_{L^{p^*}(\R^n)}^{s-1}
+    \sum_{j=1}^n\|\partial_j\phi\|_{L^p(\R^n)}.
+\end{align*}
+若 $\phi=0$，结论显然；否则约去
+$\|\phi\|_{L^{p^*}(\R^n)}^{s-1}$，并对有限和使用 Hölder 不等式，
+得到某个仅依赖 $n,p$ 的常数 $C$ 使
+\[
+  \|\phi\|_{L^{p^*}(\R^n)}
+  \le C\left(\sum_{j=1}^n
+       \|\partial_j\phi\|_{L^p(\R^n)}^p\right)^{1/p}
+  =C|\phi|_{1,p,\R^n}.
+\]
+结合上一部分，这就证明了所有 $1\le p<n$ 的一阶不等式。
+
+\subsection*{四、由一阶推广到 $m$ 阶}
+
+$m=1$ 的情形已经证明，下面设 $m\ge2$。对 $k=0,1,\ldots,m$，令
+\[
+  p_k=\frac{np}{n-kp},\qquad
+  \frac1{p_k}=\frac1p-\frac{k}{n}.
+\]
+由于 $mp<n$，对 $0\le k\le m-1$ 有 $1\le p_k<n$，并且
+\[
+  \frac{np_k}{n-p_k}=p_{k+1}.
+\]
+先将一阶不等式以指数 $p_{m-1}$ 应用于 $\phi$，再以指数
+$p_{m-2}$ 应用于它的一阶导数，依此继续，直至指数 $p_0=p$，得到
+\begin{align*}
+  \|\phi\|_{L^{p_m}(\R^n)}
+  &\le C\sum_{|\beta|=1}\|D^\beta\phi\|_{L^{p_{m-1}}(\R^n)}\\
+  &\le C\sum_{|\beta|=2}\|D^\beta\phi\|_{L^{p_{m-2}}(\R^n)}\\
+  &\le\cdots\le C\sum_{|\alpha|=m}\|D^\alpha\phi\|_{L^p(\R^n)}\\
+  &\le C\left(\sum_{|\alpha|=m}
+      \|D^\alpha\phi\|_{L^p(\R^n)}^p\right)^{1/p}
+   =C|\phi|_{m,p,\R^n}.
+\end{align*}
+这里每一步的常数允许改变；合并同一个多重指标出现的有限重数，
+仍得到仅依赖 $n,m,p$ 的常数。因为 $p_m=np/(n-mp)$，这就证明了
+充分性。
+
+若 $\phi$ 为复值，将上述估计分别用于实部与虚部，再由三角不等式
+及 $|D^\alpha\operatorname{Re}\phi|,|D^\alpha\operatorname{Im}\phi|
+\le |D^\alpha\phi|$，可得同一形式的估计，常数至多改变。必要性
+已由实值非零试验函数得到，故复值情形也成立。\hfill $\square$
+
+\end{document}
